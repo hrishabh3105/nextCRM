@@ -251,6 +251,15 @@ export const sendMessageWorker = new Worker<SendMessageJobData>(
       variables = resolutionResult.resolved;
     }
 
+    if (campaign.template.headerType === "IMAGE") {
+      if (!campaign.template.headerMediaUrl || !campaign.template.headerMediaUrl.trim()) {
+        await recordFailure(
+          `Template ${campaign.template.providerName} has an image header but no stored image URL; re-create it with the image`
+        );
+        return;
+      }
+    }
+
     try {
       const result = await sendTemplateMessage({
         accessToken,
@@ -259,6 +268,10 @@ export const sendMessageWorker = new Worker<SendMessageJobData>(
         templateName: campaign.template.providerName,
         language: campaign.template.language,
         variables,
+        headerImageUrl:
+          campaign.template.headerType === "IMAGE"
+            ? campaign.template.headerMediaUrl
+            : undefined,
       });
 
       // 7. On success: update recipient and increment sentCount

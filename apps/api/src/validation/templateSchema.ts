@@ -137,6 +137,7 @@ export const createTemplateSchema = z
       .refine((text) => !/\{\{.*\}\}/.test(text), "header cannot contain variables in this version")
       .optional(),
     headerMediaHandle: z.string().optional(),
+    headerMediaUrl: z.string().optional(),
     body: z
       .string()
       .min(1, "body is required")
@@ -174,6 +175,40 @@ export const createTemplateSchema = z
         message: "headerMediaHandle must be absent when headerType is TEXT",
         path: ["headerMediaHandle"],
       });
+    }
+    if (data.headerType === "TEXT" && data.headerMediaUrl) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "headerMediaUrl must be absent when headerType is TEXT",
+        path: ["headerMediaUrl"],
+      });
+    }
+    if (data.headerMediaHandle && !data.headerMediaUrl) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "headerMediaUrl is required when headerMediaHandle is provided",
+        path: ["headerMediaUrl"],
+      });
+    }
+    if (data.headerMediaUrl && !data.headerMediaHandle) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "headerMediaHandle is required when headerMediaUrl is provided",
+        path: ["headerMediaHandle"],
+      });
+    }
+    if (data.headerMediaUrl) {
+      const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+      const expectedPrefix = cloudName ? `https://res.cloudinary.com/${cloudName}/` : null;
+      if (!expectedPrefix || !data.headerMediaUrl.startsWith(expectedPrefix)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: cloudName
+            ? `headerMediaUrl must start with https://res.cloudinary.com/${cloudName}/`
+            : "headerMediaUrl is invalid: CLOUDINARY_CLOUD_NAME is not configured on the server",
+          path: ["headerMediaUrl"],
+        });
+      }
     }
 
     const placeholders = extractPlaceholders(data.body);

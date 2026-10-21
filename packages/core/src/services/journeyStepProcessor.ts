@@ -575,6 +575,31 @@ export async function processJourneyStep(
         };
       }
 
+      if (template.headerType === "IMAGE") {
+        if (!template.headerMediaUrl || !template.headerMediaUrl.trim()) {
+          const detail = `Template ${template.providerName} has an image header but no stored image URL; re-create it with the image`;
+          console.error(`[journey-step-processor] ${detail} for run ${runId}`);
+          await db.journeyRun.update({
+            where: { id: runId },
+            data: { status: "failed", nextStepAt: null },
+          });
+          await logJourneyStep({
+            workspaceId,
+            journeyId: run.journeyId,
+            journeyRunId: run.id,
+            stepIndex: run.currentStepIndex,
+            stepId: step.id,
+            contactId: run.contactId,
+            stepType: step.type,
+            outcome: "FAILED",
+            reasonCode: JOURNEY_STEP_REASON_CODES.UNKNOWN_ERROR,
+            detail,
+            dbOverride: db,
+          });
+          return;
+        }
+      }
+
       try {
         const accessToken = decryptToken(channel.accessTokenEnc);
         const result = await sendTemplateMessage({
@@ -585,6 +610,8 @@ export async function processJourneyStep(
           language: template.language,
           variables,
           buttonComponent,
+          headerImageUrl:
+            template.headerType === "IMAGE" ? template.headerMediaUrl : undefined,
         });
 
         await recordMessageCost({

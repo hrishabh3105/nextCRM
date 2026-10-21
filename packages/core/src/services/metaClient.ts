@@ -38,12 +38,12 @@ function handleMetaError(data: any): never {
 export type MetaTemplateButtonParam =
   | { type: "QUICK_REPLY"; text: string }
   | {
-      type: "URL";
-      text: string;
-      url: string;
-      sample?: string;
-      example?: string | string[];
-    }
+    type: "URL";
+    text: string;
+    url: string;
+    sample?: string;
+    example?: string | string[];
+  }
   | { type: "PHONE_NUMBER"; text: string; phoneNumber: string };
 
 /**
@@ -222,8 +222,8 @@ export async function submitTemplate(params: {
             (typeof b.example === "string"
               ? b.example
               : Array.isArray(b.example) && b.example.length > 0
-              ? b.example[0]
-              : undefined);
+                ? b.example[0]
+                : undefined);
           if (rawSample && typeof rawSample === "string" && rawSample.trim().length > 0) {
             urlBtn.example = [rawSample.trim()];
           }
@@ -351,8 +351,23 @@ export function buildTemplateMessagePayload(params: {
   language: string;
   variables?: string[];
   buttonComponent?: TemplateButtonComponent | null;
+  headerImageUrl?: string | null;
 }) {
   const components: any[] = [];
+
+  if (params.headerImageUrl && params.headerImageUrl.trim().length > 0) {
+    components.push({
+      type: "header",
+      parameters: [
+        {
+          type: "image",
+          image: {
+            link: params.headerImageUrl.trim(),
+          },
+        },
+      ],
+    });
+  }
 
   if (params.variables && params.variables.length > 0) {
     components.push({
@@ -395,8 +410,9 @@ export async function sendTemplateMessage(params: {
   language: string;
   variables: string[];
   buttonComponent?: TemplateButtonComponent | null;
+  headerImageUrl?: string | null;
 }): Promise<{ providerMessageId: string }> {
-  const { accessToken, phoneNumberId, to, templateName, language, variables, buttonComponent } = params;
+  const { accessToken, phoneNumberId, to, templateName, language, variables, buttonComponent, headerImageUrl } = params;
 
   const payload = buildTemplateMessagePayload({
     to,
@@ -404,7 +420,10 @@ export async function sendTemplateMessage(params: {
     language,
     variables,
     buttonComponent,
+    headerImageUrl,
   });
+
+
 
   const response = await fetch(`${META_GRAPH_BASE_URL}/${phoneNumberId}/messages`, {
     method: "POST",
