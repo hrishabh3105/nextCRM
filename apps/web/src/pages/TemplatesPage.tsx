@@ -45,6 +45,7 @@ export interface Template {
   headerType?: "TEXT" | "IMAGE" | string | null;
   headerText?: string | null;
   headerMediaHandle?: string | null;
+  headerMediaUrl?: string | null;
   bodyPreview: string;
   footerText?: string | null;
   buttons?: TemplateButton[] | null;
@@ -118,6 +119,7 @@ export const TemplatesPage: React.FC = () => {
   const [headerType, setHeaderType] = useState<"TEXT" | "IMAGE">("TEXT");
   const [headerText, setHeaderText] = useState<string>("");
   const [headerMediaHandle, setHeaderMediaHandle] = useState<string | null>(null);
+  const [headerMediaUrl, setHeaderMediaUrl] = useState<string | null>(null);
   const [headerImageFile, setHeaderImageFile] = useState<File | null>(null);
   const [headerImagePreviewUrl, setHeaderImagePreviewUrl] = useState<string | null>(null);
   const [headerUploadLoading, setHeaderUploadLoading] = useState<boolean>(false);
@@ -208,6 +210,7 @@ export const TemplatesPage: React.FC = () => {
     setHeaderType("TEXT");
     setHeaderText("");
     setHeaderMediaHandle(null);
+    setHeaderMediaUrl(null);
     setHeaderImageFile(null);
     if (headerImagePreviewUrl) {
       URL.revokeObjectURL(headerImagePreviewUrl);
@@ -256,17 +259,19 @@ export const TemplatesPage: React.FC = () => {
       formData.append("file", file);
       formData.append("channelId", channelId);
 
-      const result = await api.post<{ handle: string }>("/api/v1/templates/upload-media", formData);
+      const result = await api.post<{ handle: string; url: string }>("/api/v1/templates/upload-media", formData);
       setHeaderMediaHandle(result.handle);
+      setHeaderMediaUrl(result.url);
     } catch (err) {
       const msg =
         err instanceof ApiError
           ? err.message
           : err instanceof Error
           ? err.message
-          : "Failed to upload image to Meta.";
+          : "Failed to upload image.";
       setHeaderUploadError(msg);
       setHeaderMediaHandle(null);
+      setHeaderMediaUrl(null);
     } finally {
       setHeaderUploadLoading(false);
     }
@@ -306,10 +311,10 @@ export const TemplatesPage: React.FC = () => {
 
     if (headerType === "IMAGE") {
       if (headerUploadLoading) {
-        setCreateError("Please wait for the header image to finish uploading to Meta.");
+        setCreateError("Please wait for the header image to finish uploading.");
         return;
       }
-      if (!headerMediaHandle) {
+      if (!headerMediaHandle || !headerMediaUrl) {
         setCreateError("Please select and upload a header image.");
         return;
       }
@@ -425,6 +430,7 @@ export const TemplatesPage: React.FC = () => {
         headerType,
         headerText: headerType === "TEXT" && trimmedHeader ? trimmedHeader : undefined,
         headerMediaHandle: headerType === "IMAGE" && headerMediaHandle ? headerMediaHandle : undefined,
+        headerMediaUrl: headerType === "IMAGE" && headerMediaUrl ? headerMediaUrl : undefined,
         body: body.trim(),
         footerText: trimmedFooter || undefined,
         buttons: formattedButtons.length > 0 ? formattedButtons : undefined,

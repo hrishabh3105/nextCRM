@@ -7,6 +7,7 @@ import {
   decryptToken,
   submitTemplate,
   uploadMediaForTemplate,
+  uploadImageToCloudinary,
   getTemplateStatus,
   sendTemplateMessage,
   recordMessageCost,
@@ -74,15 +75,23 @@ templatesRouter.post(
 
     const accessToken = decryptToken(channel.accessTokenEnc);
 
-    const result = await uploadMediaForTemplate({
-      accessToken,
-      appId: env.META_APP_ID,
-      fileBuffer: req.file.buffer,
-      fileType: req.file.mimetype,
-      fileLength: req.file.size,
-    });
+    const [metaResult, cloudinaryResult] = await Promise.all([
+      uploadMediaForTemplate({
+        accessToken,
+        appId: env.META_APP_ID,
+        fileBuffer: req.file.buffer,
+        fileType: req.file.mimetype,
+        fileLength: req.file.size,
+      }),
+      uploadImageToCloudinary({
+        fileBuffer: req.file.buffer,
+      }),
+    ]);
 
-    res.status(200).json({ handle: result.handle });
+    res.status(200).json({
+      handle: metaResult.handle,
+      url: cloudinaryResult.url,
+    });
   })
 );
 
@@ -133,6 +142,7 @@ templatesRouter.post(
         headerType: validatedData.headerType ?? "TEXT",
         headerText: validatedData.headerText ?? null,
         headerMediaHandle: validatedData.headerMediaHandle ?? null,
+        headerMediaUrl: validatedData.headerMediaUrl ?? null,
         bodyPreview: validatedData.body,
         footerText: validatedData.footerText ?? null,
         buttons: validatedData.buttons ?? null,
@@ -355,6 +365,15 @@ templatesRouter.post(
       throw new ApiError(429, "Frequency cap reached for this contact, try again later");
     }
 
+    if (template.headerType === "IMAGE") {
+      if (!template.headerMediaUrl || !template.headerMediaUrl.trim()) {
+        throw new ApiError(
+          400,
+          `Template ${template.providerName} has an image header but no stored image URL; re-create it with the image`
+        );
+      }
+    }
+
     const accessToken = decryptToken(channel.accessTokenEnc);
 
     const result = await sendTemplateMessage({
@@ -364,6 +383,8 @@ templatesRouter.post(
       templateName: template.providerName,
       language: template.language,
       variables: variables.map((v) => String(v)),
+      headerImageUrl:
+        template.headerType === "IMAGE" ? template.headerMediaUrl : undefined,
     });
 
     await recordMessageCost({

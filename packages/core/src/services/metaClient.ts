@@ -351,8 +351,23 @@ export function buildTemplateMessagePayload(params: {
   language: string;
   variables?: string[];
   buttonComponent?: TemplateButtonComponent | null;
+  headerImageUrl?: string | null;
 }) {
   const components: any[] = [];
+
+  if (params.headerImageUrl && params.headerImageUrl.trim().length > 0) {
+    components.push({
+      type: "header",
+      parameters: [
+        {
+          type: "image",
+          image: {
+            link: params.headerImageUrl.trim(),
+          },
+        },
+      ],
+    });
+  }
 
   if (params.variables && params.variables.length > 0) {
     components.push({
@@ -395,8 +410,9 @@ export async function sendTemplateMessage(params: {
   language: string;
   variables: string[];
   buttonComponent?: TemplateButtonComponent | null;
+  headerImageUrl?: string | null;
 }): Promise<{ providerMessageId: string }> {
-  const { accessToken, phoneNumberId, to, templateName, language, variables, buttonComponent } = params;
+  const { accessToken, phoneNumberId, to, templateName, language, variables, buttonComponent, headerImageUrl } = params;
 
   const payload = buildTemplateMessagePayload({
     to,
@@ -404,7 +420,10 @@ export async function sendTemplateMessage(params: {
     language,
     variables,
     buttonComponent,
+    headerImageUrl,
   });
+
+  console.log("[meta-send] payload:", JSON.stringify(payload, null, 2));
 
   const response = await fetch(`${META_GRAPH_BASE_URL}/${phoneNumberId}/messages`, {
     method: "POST",

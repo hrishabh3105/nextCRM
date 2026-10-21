@@ -13,13 +13,13 @@ model Workspace {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  memberships Membership[]
-  contacts    Contact[]
-  channels    Channel[]
-  templates   Template[]
-  campaigns     Campaign[]
-  conversations Conversation[]
-  messages      Message[]
+  memberships      Membership[]
+  contacts         Contact[]
+  channels         Channel[]
+  templates        Template[]
+  campaigns        Campaign[]
+  conversations    Conversation[]
+  messages         Message[]
   storeConnections StoreConnection[]
   orders           Order[]
   carts            Cart[]
@@ -45,13 +45,13 @@ model User {
 }
 
 model RefreshToken {
-  id          String    @id @default(cuid())
-  userId      String    @map("user_id")
-  tokenHash   String    @unique @map("token_hash")
-  expiresAt   DateTime  @map("expires_at")
-  revokedAt   DateTime? @map("revoked_at")
-  replacedBy  String?   @map("replaced_by")
-  createdAt   DateTime  @default(now()) @map("created_at")
+  id         String    @id @default(cuid())
+  userId     String    @map("user_id")
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at")
+  revokedAt  DateTime? @map("revoked_at")
+  replacedBy String?   @map("replaced_by")
+  createdAt  DateTime  @default(now()) @map("created_at")
 
   user User @relation(fields: [userId], references: [id])
 
@@ -75,20 +75,20 @@ model Membership {
 }
 
 model Contact {
-  id          String    @id @default(cuid())
-  workspaceId String    @map("workspace_id")
-  phone       String
-  email       String?
-  name        String?
+  id                     String        @id @default(cuid())
+  workspaceId            String        @map("workspace_id")
+  phone                  String
+  email                  String?
+  name                   String?
   attributes             Json?
-  marketingConsentStatus ConsentStatus       @default(UNKNOWN) @map("marketing_consent_status")
-  marketingConsentSource String?             @map("marketing_consent_source")
-  marketingConsentAt     DateTime?           @map("marketing_consent_at")
-  marketingOptedOutAt    DateTime?           @map("marketing_opted_out_at")
+  marketingConsentStatus ConsentStatus @default(UNKNOWN) @map("marketing_consent_status")
+  marketingConsentSource String?       @map("marketing_consent_source")
+  marketingConsentAt     DateTime?     @map("marketing_consent_at")
+  marketingOptedOutAt    DateTime?     @map("marketing_opted_out_at")
   // @deprecated Use marketingConsentStatus, marketingConsentAt, marketingOptedOutAt instead
-  optedInAt              DateTime?           @map("opted_in_at")
-  createdAt              DateTime            @default(now()) @map("created_at")
-  updatedAt              DateTime            @updatedAt @map("updated_at")
+  optedInAt              DateTime?     @map("opted_in_at")
+  createdAt              DateTime      @default(now()) @map("created_at")
+  updatedAt              DateTime      @updatedAt @map("updated_at")
 
   workspace          Workspace           @relation(fields: [workspaceId], references: [id])
   campaignRecipients CampaignRecipient[]
@@ -108,8 +108,8 @@ model Contact {
 model Channel {
   id             String   @id @default(cuid())
   workspaceId    String   @map("workspace_id")
-  type           String   // "whatsapp" | "sms"
-  provider       String   // "meta" | "msg91"
+  type           String // "whatsapp" | "sms"
+  provider       String // "meta" | "msg91"
   wabaId         String?  @map("waba_id")
   phoneNumberId  String?  @map("phone_number_id")
   phoneNumber    String?  @map("phone_number")
@@ -128,28 +128,29 @@ model Channel {
 }
 
 model Template {
-  id                 String   @id @default(cuid())
-  workspaceId        String   @map("workspace_id")
-  channelId          String   @map("channel_id")
-  providerName       String   @map("provider_name")
-  providerTemplateId String?  @map("provider_template_id")
-  language           String   @default("en_US")
-  category           String
-  previousCategory   String?  @map("previous_category")
-  headerType         String?  @default("TEXT") @map("header_type")
-  headerText         String?  @map("header_text")
-  headerMediaHandle  String?  @map("header_media_handle")
-  bodyPreview        String   @map("body_preview")
-  footerText         String?  @map("footer_text")
-  buttons            Json?
-  variableCount      Int      @default(0) @map("variable_count")
+  id                     String   @id @default(cuid())
+  workspaceId            String   @map("workspace_id")
+  channelId              String   @map("channel_id")
+  providerName           String   @map("provider_name")
+  providerTemplateId     String?  @map("provider_template_id")
+  language               String   @default("en_US")
+  category               String
+  previousCategory       String?  @map("previous_category")
+  headerType             String?  @default("TEXT") @map("header_type")
+  headerText             String?  @map("header_text")
+  headerMediaHandle      String?  @map("header_media_handle")
+  headerMediaUrl         String?  @map("header_media_url")
+  bodyPreview            String   @map("body_preview")
+  footerText             String?  @map("footer_text")
+  buttons                Json?
+  variableCount          Int      @default(0) @map("variable_count")
   placeholders           Json?
   positionalPlaceholders Json?    @map("positional_placeholders")
   examples               Json?
-  status             String   @default("draft")
-  rejectionReason    String?  @map("rejection_reason")
-  createdAt          DateTime @default(now()) @map("created_at")
-  updatedAt          DateTime @updatedAt @map("updated_at")
+  status                 String   @default("draft")
+  rejectionReason        String?  @map("rejection_reason")
+  createdAt              DateTime @default(now()) @map("created_at")
+  updatedAt              DateTime @updatedAt @map("updated_at")
 
   workspace Workspace  @relation(fields: [workspaceId], references: [id])
   channel   Channel    @relation(fields: [channelId], references: [id])
@@ -160,21 +161,21 @@ model Template {
 }
 
 model Campaign {
-  id              String    @id @default(cuid())
-  workspaceId     String    @map("workspace_id")
-  templateId      String    @map("template_id")
-  channelId       String    @map("channel_id")
+  id              String   @id @default(cuid())
+  workspaceId     String   @map("workspace_id")
+  templateId      String   @map("template_id")
+  channelId       String   @map("channel_id")
   name            String
-  status          String    @default("draft")
-  totalRecipients Int       @default(0) @map("total_recipients")
-  sentCount       Int       @default(0) @map("sent_count")
-  failedCount     Int       @default(0) @map("failed_count")
-  skippedCount    Int       @default(0) @map("skipped_count")
-  variableMapping Json?     @map("variable_mapping")
-  segment         Json?     // null = "all" (today's default behavior, unchanged)
-  archived        Boolean   @default(false)
-  createdAt       DateTime  @default(now()) @map("created_at")
-  updatedAt       DateTime  @updatedAt @map("updated_at")
+  status          String   @default("draft")
+  totalRecipients Int      @default(0) @map("total_recipients")
+  sentCount       Int      @default(0) @map("sent_count")
+  failedCount     Int      @default(0) @map("failed_count")
+  skippedCount    Int      @default(0) @map("skipped_count")
+  variableMapping Json?    @map("variable_mapping")
+  segment         Json? // null = "all" (today's default behavior, unchanged)
+  archived        Boolean  @default(false)
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
 
   workspace  Workspace           @relation(fields: [workspaceId], references: [id])
   template   Template            @relation(fields: [templateId], references: [id])
@@ -223,19 +224,19 @@ model Conversation {
 }
 
 model Message {
-  id                String    @id @default(cuid())
-  workspaceId       String    @map("workspace_id")
-  conversationId    String    @map("conversation_id")
-  contactId         String    @map("contact_id")
+  id                String   @id @default(cuid())
+  workspaceId       String   @map("workspace_id")
+  conversationId    String   @map("conversation_id")
+  contactId         String   @map("contact_id")
   direction         String
-  providerMessageId String?   @map("provider_message_id")
+  providerMessageId String?  @map("provider_message_id")
   body              String?
-  status            String    @default("received")
-  createdAt         DateTime  @default(now()) @map("created_at")
+  status            String   @default("received")
+  createdAt         DateTime @default(now()) @map("created_at")
 
-  workspace    Workspace    @relation(fields: [workspaceId], references: [id])
-  conversation Conversation @relation(fields: [conversationId], references: [id])
-  contact      Contact      @relation(fields: [contactId], references: [id])
+  workspace       Workspace        @relation(fields: [workspaceId], references: [id])
+  conversation    Conversation     @relation(fields: [conversationId], references: [id])
+  contact         Contact          @relation(fields: [contactId], references: [id])
   journeyStepLogs JourneyStepLog[]
 
   @@unique([workspaceId, providerMessageId])
@@ -278,13 +279,13 @@ model MessageCost {
 }
 
 model StoreConnection {
-  id             String   @id @default(cuid())
-  workspaceId    String   @map("workspace_id")
-  shopDomain     String   @unique @map("shop_domain")
-  authMode       String   @default("client_credentials") @map("auth_mode")
-  accessTokenEnc String?  @map("access_token_enc")
+  id                               String    @id @default(cuid())
+  workspaceId                      String    @map("workspace_id")
+  shopDomain                       String    @unique @map("shop_domain")
+  authMode                         String    @default("client_credentials") @map("auth_mode")
+  accessTokenEnc                   String?   @map("access_token_enc")
   // Legacy per-store API secret (used for webhook verification in old custom apps)
-  apiSecretEnc   String?  @map("api_secret_enc")
+  apiSecretEnc                     String?   @map("api_secret_enc")
   grantedScopes                    String?   @map("granted_scopes")
   status                           String    @default("pending")
   treatShopifySmsAsWhatsappConsent Boolean   @default(true) @map("treat_shopify_sms_as_whatsapp_consent")
@@ -310,7 +311,7 @@ model Order {
   cartToken         String?  @map("cart_token")
   status            String
   fulfillmentStatus String?  @map("fulfillment_status")
-  totalPrice        Decimal  @db.Decimal(10, 2) @map("total_price")
+  totalPrice        Decimal  @map("total_price") @db.Decimal(10, 2)
   currency          String
   lineItems         Json?    @map("line_items")
   createdAt         DateTime @default(now()) @map("created_at")
@@ -334,7 +335,7 @@ model Cart {
   checkoutToken  String?   @map("checkout_token")
   cartToken      String?   @map("cart_token")
   status         String    @default("active")
-  totalPrice     Decimal   @db.Decimal(10, 2) @map("total_price")
+  totalPrice     Decimal   @map("total_price") @db.Decimal(10, 2)
   currency       String?   @default("USD")
   recoveryUrl    String?   @map("recovery_url")
   lineItems      Json?     @map("line_items")
@@ -408,12 +409,12 @@ model JourneyRun {
   createdAt        DateTime  @default(now()) @map("created_at")
   updatedAt        DateTime  @updatedAt @map("updated_at")
 
-  workspace      Workspace      @relation(fields: [workspaceId], references: [id])
-  journey        Journey        @relation(fields: [journeyId], references: [id])
-  journeyVersion JourneyVersion @relation(fields: [journeyVersionId], references: [id])
-  contact        Contact        @relation(fields: [contactId], references: [id])
-  cart           Cart?          @relation(fields: [cartId], references: [id])
-  order          Order?         @relation(fields: [orderId], references: [id])
+  workspace      Workspace        @relation(fields: [workspaceId], references: [id])
+  journey        Journey          @relation(fields: [journeyId], references: [id])
+  journeyVersion JourneyVersion   @relation(fields: [journeyVersionId], references: [id])
+  contact        Contact          @relation(fields: [contactId], references: [id])
+  cart           Cart?            @relation(fields: [cartId], references: [id])
+  order          Order?           @relation(fields: [orderId], references: [id])
   stepLogs       JourneyStepLog[]
 
   @@index([workspaceId])
@@ -429,19 +430,19 @@ model JourneyRun {
 }
 
 model JourneyStepLog {
-  id           String    @id @default(cuid())
-  workspaceId  String    @map("workspace_id")
-  journeyId    String    @map("journey_id")
-  journeyRunId String    @map("journey_run_id")
-  stepIndex    Int       @map("step_index")
-  stepId       String?   @map("step_id")
-  contactId    String?   @map("contact_id")
-  stepType     String    @map("step_type")
+  id           String   @id @default(cuid())
+  workspaceId  String   @map("workspace_id")
+  journeyId    String   @map("journey_id")
+  journeyRunId String   @map("journey_run_id")
+  stepIndex    Int      @map("step_index")
+  stepId       String?  @map("step_id")
+  contactId    String?  @map("contact_id")
+  stepType     String   @map("step_type")
   outcome      String
-  reasonCode   String?   @map("reason_code")
-  detail       String?   @db.VarChar(500)
-  messageId    String?   @map("message_id")
-  createdAt    DateTime  @default(now()) @map("created_at")
+  reasonCode   String?  @map("reason_code")
+  detail       String?  @db.VarChar(500)
+  messageId    String?  @map("message_id")
+  createdAt    DateTime @default(now()) @map("created_at")
 
   workspace  Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   journey    Journey    @relation(fields: [journeyId], references: [id], onDelete: Cascade)
@@ -477,4 +478,3 @@ model ConsentEvent {
   @@index([workspaceId, contactId, createdAt])
   @@map("consent_events")
 }
-
