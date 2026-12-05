@@ -1,5 +1,14 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { api, ApiError } from "../lib/api";
+import {
+  USAGE_RANGE_OPTIONS,
+  UsageRangeKey,
+  UsageRangeSelection,
+  parseUsageRangeFromSearchParams,
+  resolveUsageDateRange,
+  validateCustomDateRange,
+} from "../lib/usageDateRange";
 import {
   DollarSign,
   IndianRupee,
@@ -24,20 +33,8 @@ export interface UsageCosts {
   messageCount: number;
   currency: string;
   periodStart: string;
+  periodEnd?: string;
   byCategory?: CategorySpend[];
-}
-
-function formatPeriodStart(dateStr: string): string {
-  try {
-    const d = new Date(dateStr);
-    return `Since ${d.toLocaleDateString("en-GB", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    })}`;
-  } catch {
-    return dateStr;
-  }
 }
 
 function formatCurrency(amount: number, currency = "INR"): string {
@@ -52,39 +49,155 @@ function formatCurrency(amount: number, currency = "INR"): string {
 }
 
 export const UsagePage: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchParamsString = searchParams.toString();
+
+  const appliedRange = useMemo(
+    () => parseUsageRangeFromSearchParams(new URLSearchParams(searchParamsString)),
+    [searchParamsString]
+  );
+
+  const resolvedRange = useMemo(
+    () => resolveUsageDateRange(appliedRange),
+    [appliedRange]
+  );
+
+  const [showCustomPicker, setShowCustomPicker] = useState<boolean>(
+    appliedRange.preset === "custom"
+  );
+  const [customFrom, setCustomFrom] = useState<string>(() =>
+    appliedRange.preset === "custom" ? appliedRange.from : resolvedRange.fromLocalDate
+  );
+  const [customTo, setCustomTo] = useState<string>(() =>
+    appliedRange.preset === "custom" ? appliedRange.to : resolvedRange.toLocalDate
+  );
+
   const [data, setData] = useState<UsageCosts | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchUsageCosts = useCallback(async (isManualRefresh = false) => {
-    if (isManualRefresh) {
-      setRefreshing(true);
-    } else {
-      setLoading(true);
-    }
-    setError(null);
-
-    try {
-      const response = await api.get<UsageCosts>("/api/v1/usage/costs");
-      setData(response);
-    } catch (err) {
-      if (err instanceof ApiError) {
-        setError(err.message);
-      } else if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Failed to load usage costs.");
-      }
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, []);
+  const requestIdRef = useRef<number>(0);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    fetchUsageCosts();
-  }, [fetchUsageCosts]);
+    if (appliedRange.preset === "custom") {
+      setShowCustomPicker(true);
+      setCustomFrom(appliedRange.from);
+      setCustomTo(appliedRange.to);
+    } else {
+      setShowCustomPicker(false);
+    }
+  }, [appliedRange]);
+
+  const customValidationError = useMemo(
+    () => (showCustomPicker ? validateCustomDateRange(customFrom, customTo) : null),
+    [showCustomPicker, customFrom, customTo]
+  );
+
+  const fetchUsageCosts = useCallback(
+    async (selection: UsageRangeSelection, isManualRefresh = false) => {
+      abortControllerRef.current?.abort();
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+      const requestId = ++requestIdRef.current;
+
+      if (isManualRefresh) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
+      }
+      setError(null);
+
+      try {
+        const range = resolveUsageDateRange(selection);
+        const query = new URLSearchParams({
+          from: range.from.toISOString(),
+          to: range.to.toISOString(),
+        });
+        const response = await api.get<UsageCosts>(
+          `/api/v1/usage/costs?${query.toString()}`,
+          { signal: controller.signal }
+        );
+
+        if (requestId !== requestIdRef.current || controller.signal.aborted) {
+          return;
+        }
+
+        setData(response);
+      } catch (err) {
+        if (
+          requestId !== requestIdRef.current ||
+          controller.signal.aborted ||
+          (err instanceof Error && err.name === "AbortError")
+        ) {
+          return;
+        }
+
+        if (err instanceof ApiError) {
+          setError(err.message);
+        } else if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError("Failed to load usage costs.");
+        }
+        setData(null);
+      } finally {
+        if (requestId === requestIdRef.current) {
+          setLoading(false);
+          setRefreshing(false);
+        }
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    fetchUsageCosts(appliedRange);
+    return () => {
+      abortControllerRef.current?.abort();
+    };
+  }, [appliedRange, fetchUsageCosts]);
+
+  const handleSelectRange = (key: UsageRangeKey) => {
+    if (key === "custom") {
+      setShowCustomPicker(true);
+      if (appliedRange.preset !== "custom") {
+        setCustomFrom(resolvedRange.fromLocalDate);
+        setCustomTo(resolvedRange.toLocalDate);
+      }
+      return;
+    }
+
+    setShowCustomPicker(false);
+    setSearchParams({ range: key });
+  };
+
+  const handleApplyCustomRange = (e: React.FormEvent) => {
+    e.preventDefault();
+    const validationError = validateCustomDateRange(customFrom, customTo);
+    if (validationError) {
+      return;
+    }
+
+    if (
+      appliedRange.preset === "custom" &&
+      appliedRange.from === customFrom &&
+      appliedRange.to === customTo
+    ) {
+      fetchUsageCosts(appliedRange);
+      return;
+    }
+
+    setSearchParams({
+      range: "custom",
+      from: customFrom,
+      to: customTo,
+    });
+  };
+
+  const activeChipKey: UsageRangeKey = showCustomPicker ? "custom" : appliedRange.preset;
+  const isFetchingWithPreviousData = (loading || refreshing) && data !== null;
 
   // Ensure totalSpend is safely parsed as float (handles string from Decimal serialization)
   const numericSpend = data
@@ -95,40 +208,122 @@ export const UsagePage: React.FC = () => {
 
   const messageCount = data?.messageCount ?? 0;
   const currency = data?.currency || "INR";
-  const periodStart = data?.periodStart;
 
   const avgCostPerMessage = messageCount > 0 ? numericSpend / messageCount : 0;
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-xl bg-crm-surface border border-crm-border shadow-sm">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl font-heading font-semibold text-crm-text tracking-tight">
-              Usage & Costs
-            </h1>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
-              <Calendar className="w-3 h-3 text-crm-accent" />
-              <span>{periodStart ? formatPeriodStart(periodStart) : "Current Month"}</span>
-            </span>
+      <div className="p-5 rounded-xl bg-crm-surface border border-crm-border shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="text-xl font-heading font-semibold text-crm-text tracking-tight">
+                Usage & Costs
+              </h1>
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
+                <Calendar className="w-3 h-3 text-crm-accent" />
+                <span>{resolvedRange.label}</span>
+                {isFetchingWithPreviousData && (
+                  <Loader2 className="w-3 h-3 text-crm-accent animate-spin" />
+                )}
+              </span>
+            </div>
+            <p className="text-xs text-crm-textSecondary mt-1">
+              {appliedRange.preset === "this-month"
+                ? "Month-to-date Meta Cloud API messaging spend and delivery volume."
+                : "Meta Cloud API messaging spend and delivery volume."}
+            </p>
           </div>
-          <p className="text-xs text-crm-textSecondary mt-1">
-            Month-to-date Meta Cloud API messaging spend and delivery volume.
-          </p>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => fetchUsageCosts(appliedRange, true)}
+              disabled={loading || refreshing}
+              className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-crm-surface hover:bg-crm-elevated border border-crm-border text-xs font-medium text-crm-text transition-colors disabled:opacity-50 shadow-sm"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 text-crm-accent ${refreshing ? "animate-spin" : ""}`}
+              />
+              <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => fetchUsageCosts(true)}
-            disabled={loading || refreshing}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-crm-surface hover:bg-crm-elevated border border-crm-border text-xs font-medium text-crm-text transition-colors disabled:opacity-50 shadow-sm"
-          >
-            <RefreshCw
-              className={`w-3.5 h-3.5 text-crm-accent ${refreshing ? "animate-spin" : ""}`}
-            />
-            <span>{refreshing ? "Refreshing..." : "Refresh"}</span>
-          </button>
+        {/* Date Range Selector */}
+        <div className="pt-3 border-t border-crm-border space-y-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {USAGE_RANGE_OPTIONS.map((option) => {
+              const isActive = activeChipKey === option.key;
+              return (
+                <button
+                  key={option.key}
+                  type="button"
+                  onClick={() => handleSelectRange(option.key)}
+                  aria-pressed={isActive}
+                  className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors border ${
+                    isActive
+                      ? "bg-crm-accentSubtle border-crm-accentBorder text-crm-accent"
+                      : "bg-crm-elevated/40 border-crm-border text-crm-textSecondary hover:bg-crm-elevated hover:text-crm-text"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {showCustomPicker && (
+            <form
+              onSubmit={handleApplyCustomRange}
+              className="flex flex-col sm:flex-row sm:items-end gap-3 pt-1"
+            >
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="usage-range-from"
+                  className="text-[11px] font-mono uppercase tracking-wider text-crm-textSecondary"
+                >
+                  From
+                </label>
+                <input
+                  id="usage-range-from"
+                  type="date"
+                  value={customFrom}
+                  onChange={(e) => setCustomFrom(e.target.value)}
+                  className="px-2.5 py-1.5 rounded-md bg-crm-surface border border-crm-border text-xs font-mono text-crm-text focus:outline-none focus:border-crm-accent"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="usage-range-to"
+                  className="text-[11px] font-mono uppercase tracking-wider text-crm-textSecondary"
+                >
+                  To
+                </label>
+                <input
+                  id="usage-range-to"
+                  type="date"
+                  value={customTo}
+                  onChange={(e) => setCustomTo(e.target.value)}
+                  className="px-2.5 py-1.5 rounded-md bg-crm-surface border border-crm-border text-xs font-mono text-crm-text focus:outline-none focus:border-crm-accent"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="px-3 py-1.5 rounded-md bg-crm-accent hover:bg-crm-accentHover text-xs font-medium text-white transition-colors shadow-sm"
+              >
+                Apply
+              </button>
+
+              {customValidationError && (
+                <p className="text-xs text-red-600 sm:pb-1.5" role="alert">
+                  {customValidationError}
+                </p>
+              )}
+            </form>
+          )}
         </div>
       </div>
 
@@ -140,23 +335,23 @@ export const UsagePage: React.FC = () => {
         </div>
       )}
 
-      {/* Loading State */}
-      {loading ? (
+      {/* Initial Loading State */}
+      {(loading || refreshing) && !data ? (
         <div className="py-20 flex flex-col items-center justify-center text-center bg-crm-surface border border-crm-border rounded-xl shadow-sm">
           <Loader2 className="w-6 h-6 text-crm-accent animate-spin mb-2" />
           <p className="text-xs font-mono text-crm-textSecondary uppercase tracking-wider">
             Loading usage data...
           </p>
         </div>
-      ) : (
-        <>
+      ) : error && !data ? null : (
+        <div className={`space-y-6 transition-opacity ${isFetchingWithPreviousData ? "opacity-60" : "opacity-100"}`}>
           {/* Stat Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Total Spend Card */}
             <div className="p-5 rounded-xl bg-crm-surface border border-crm-border space-y-3 shadow-sm">
               <div className="flex items-center justify-between text-crm-textSecondary">
                 <span className="text-[11px] font-mono uppercase tracking-wider">
-                  Total Spend (MTD)
+                  Total Spend
                 </span>
                 <div className="w-7 h-7 rounded-md bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-crm-accent">
                   {currency === "INR" ? (
@@ -172,7 +367,7 @@ export const UsagePage: React.FC = () => {
                   {formatCurrency(numericSpend, currency)}
                 </div>
                 <div className="text-[11px] font-mono text-crm-textSecondary mt-0.5">
-                  {periodStart ? formatPeriodStart(periodStart) : "Current billing cycle"}
+                  {resolvedRange.label}
                 </div>
               </div>
 
@@ -240,19 +435,19 @@ export const UsagePage: React.FC = () => {
           </div>
 
           {/* Category Cost Breakdown */}
-          {data?.byCategory && data.byCategory.length > 0 && (
-            <div className="rounded-xl bg-crm-surface border border-crm-border shadow-sm overflow-hidden">
-              <div className="p-5 border-b border-crm-border flex items-center justify-between">
-                <div>
-                  <h2 className="text-sm font-heading font-semibold text-crm-text tracking-tight">
-                    Cost Breakdown by Category
-                  </h2>
-                  <p className="text-xs text-crm-textSecondary mt-0.5">
-                    Messages billed and spend categorized by Meta conversation type.
-                  </p>
-                </div>
+          <div className="rounded-xl bg-crm-surface border border-crm-border shadow-sm overflow-hidden">
+            <div className="p-5 border-b border-crm-border flex items-center justify-between">
+              <div>
+                <h2 className="text-sm font-heading font-semibold text-crm-text tracking-tight">
+                  Cost Breakdown by Category
+                </h2>
+                <p className="text-xs text-crm-textSecondary mt-0.5">
+                  Messages billed and spend categorized by Meta conversation type.
+                </p>
               </div>
+            </div>
 
+            {data?.byCategory && data.byCategory.length > 0 ? (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
@@ -293,8 +488,12 @@ export const UsagePage: React.FC = () => {
                   </tbody>
                 </table>
               </div>
-            </div>
-          )}
+            ) : (
+              <div className="py-10 px-5 text-center text-xs text-crm-textSecondary">
+                No messages billed in this period.
+              </div>
+            )}
+          </div>
 
           {/* Pricing Info & Guidance Card */}
           <div className="p-5 rounded-xl bg-crm-surface border border-crm-border shadow-sm space-y-3">
@@ -333,7 +532,7 @@ export const UsagePage: React.FC = () => {
               </span>
             </div>
           </div>
-        </>
+        </div>
       )}
     </div>
   );

@@ -1,21 +1,51 @@
 import { Router, Request, Response } from "express";
-import { forWorkspace } from "@nextcrm/core";
+import { ApiError, forWorkspace } from "@nextcrm/core";
 import { asyncHandler } from "../middleware/asyncHandler";
+import { usageCostsQuerySchema } from "../validation/usageSchema";
 
 export const usageRouter = Router();
 
 /**
  * GET /costs
- * Returns month-to-date spend for the authenticated workspace.
+ * Returns messaging spend and volume for the authenticated workspace.
+ * Defaults to month-to-date (UTC) when `from` and `to` are omitted.
  */
 usageRouter.get(
   "/costs",
   asyncHandler(async (req: Request, res: Response) => {
+    const parsed = usageCostsQuerySchema.safeParse(req.query);
+    if (!parsed.success) {
+      const firstIssue = parsed.error.issues[0];
+      const fieldPrefix =
+        firstIssue?.path && firstIssue.path.length > 0 && !firstIssue.message.includes("Both") && !firstIssue.message.includes("'") && !firstIssue.message.includes("Date range")
+          ? `${String(firstIssue.path[0])} `
+          : "";
+      throw new ApiError(
+        400,
+        firstIssue ? `${fieldPrefix}${firstIssue.message}` : "Invalid date range query parameters",
+        parsed.error.flatten()
+      );
+    }
+
     const now = new Date();
-    // First day of current month at 00:00:00.000 UTC
-    const periodStart = new Date(
-      Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1, 0, 0, 0, 0)
-    );
+    let periodStart: Date;
+    let periodEnd: Date;
+
+    if (parsed.data.from && parsed.data.to) {
+      periodStart = new Date(parsed.data.from);
+      periodEnd = new Date(parsed.data.to);
+    } else {
+      // First day of current month at 00:00:00.000 UTC
+      periodStart = new Date(
+        Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1, 0, 0, 0, 0)
+      );
+      periodEnd = now;
+    }
+
+    const createdAtFilter = {
+      gte: periodStart,
+      lt: periodEnd,
+    };
 
     const db = forWorkspace(req.workspaceId!);
 
@@ -23,9 +53,7 @@ usageRouter.get(
       await Promise.all([
         db.messageCost.aggregate({
           where: {
-            createdAt: {
-              gte: periodStart,
-            },
+            createdAt: createdAtFilter,
           },
           _sum: {
             billedAmount: true,
@@ -34,9 +62,7 @@ usageRouter.get(
         }),
         db.messageCost.findFirst({
           where: {
-            createdAt: {
-              gte: periodStart,
-            },
+            createdAt: createdAtFilter,
           },
           select: {
             currency: true,
@@ -48,9 +74,7 @@ usageRouter.get(
         db.messageCost.groupBy({
           by: ["category"],
           where: {
-            createdAt: {
-              gte: periodStart,
-            },
+            createdAt: createdAtFilter,
           },
           _sum: {
             billedAmount: true,
@@ -72,6 +96,7 @@ usageRouter.get(
       messageCount: aggregateResult._count,
       currency,
       periodStart,
+      periodEnd: periodEnd.toISOString(),
       byCategory,
     });
   })
