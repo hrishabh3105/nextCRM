@@ -20,9 +20,9 @@ NextCRM is a B2B product for e-commerce businesses. The UI must look like a trus
 - Fonts: always use the `font-sans`, `font-heading` and `font-mono` Tailwind tokens from tailwind.config.js. Never write a font family name inside a component. `font-mono` is only for genuinely code-like values (IDs, phone numbers, API keys), never for labels or badges.
 ## Typography
 
-- Body text 14px, secondary text 13px, nothing smaller than 12px. Do not use arbitrary sizes like `text-[9px]`, `text-[10px]` or `text-[11px]`.
-- No ALL-CAPS, wide-tracking, monospace micro-labels. Labels are sentence case, 13px, medium weight.
-- Clear hierarchy: one page title, section titles, then body. Do not make everything the same size and weight.
+- Use only these size tokens: `text-caption` (12px, metadata and badges), `text-xs` (13px, default UI and table text), `text-sm` (14px, inputs and primary content), then larger sizes for headings. Never use arbitrary pixel sizes like `text-[11px]`.
+- No ALL-CAPS, wide-tracking, monospace micro-labels. Labels are sentence case, medium weight.
+- Clear hierarchy: one page title, section titles, then body.
 
 ## Wording
 

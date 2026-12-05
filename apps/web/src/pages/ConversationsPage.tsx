@@ -343,7 +343,7 @@ export const ConversationsPage: React.FC = () => {
             <h1 className="text-xl font-heading font-semibold text-crm-text tracking-tight">
               Conversations
             </h1>
-            <span className="px-2 py-0.5 rounded text-caption font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
+            <span className="px-2 py-0.5 rounded text-caption text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
               {conversations.length} {conversations.length === 1 ? "thread" : "threads"}
             </span>
           </div>
@@ -397,7 +397,7 @@ export const ConversationsPage: React.FC = () => {
             {loading ? (
               <div className="py-20 flex flex-col items-center justify-center text-center">
                 <Loader2 className="w-5 h-5 text-crm-accent animate-spin mb-2" />
-                <p className="text-xs font-mono text-crm-textSecondary uppercase tracking-wider">
+                <p className="text-xs font-medium text-crm-textSecondary">
                   Loading conversations...
                 </p>
               </div>
@@ -466,7 +466,7 @@ export const ConversationsPage: React.FC = () => {
                           </span>
                         </div>
                         <span
-                          className={`text-caption font-mono flex-shrink-0 ${
+                          className={`text-caption flex-shrink-0 ${
                             conv.unread
                               ? "font-semibold text-crm-accent"
                               : "text-crm-textMuted"
@@ -492,7 +492,7 @@ export const ConversationsPage: React.FC = () => {
                               open ? "bg-crm-success" : "bg-crm-textMuted/60"
                             }`}
                           />
-                          <span className="text-caption font-mono text-crm-textMuted">
+                          <span className="text-caption text-crm-textMuted">
                             {open ? "Open" : "Closed"}
                           </span>
                         </div>
@@ -536,14 +536,14 @@ export const ConversationsPage: React.FC = () => {
                 {/* 24-Hour Window Indicator Badge */}
                 <div className="flex-shrink-0">
                   {windowActive ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-caption font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-caption font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
                       <span className="w-1.5 h-1.5 rounded-full bg-crm-success" />
                       <span>
                         Window Open ({formatWindowRemaining(selectedConversation.windowExpiresAt)})
                       </span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-caption font-mono font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-caption font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
                       <span className="w-1.5 h-1.5 rounded-full bg-crm-textMuted" />
                       <span>24h Window Closed</span>
                     </span>
@@ -556,7 +556,7 @@ export const ConversationsPage: React.FC = () => {
                 {messagesLoading ? (
                   <div className="py-20 flex flex-col items-center justify-center text-center">
                     <Loader2 className="w-5 h-5 text-crm-accent animate-spin mb-2" />
-                    <p className="text-xs font-mono text-crm-textSecondary uppercase tracking-wider">
+                    <p className="text-xs font-medium text-crm-textSecondary">
                       Loading messages...
                     </p>
                   </div>
@@ -590,10 +590,10 @@ export const ConversationsPage: React.FC = () => {
                         </div>
 
                         {/* Timestamp & Meta */}
-                        <div className="flex items-center gap-1.5 mt-1 px-1 text-caption font-mono text-crm-textMuted">
+                        <div className="flex items-center gap-1.5 mt-1 px-1 text-caption text-crm-textMuted">
                           <span>{isInbound ? selectedContact?.name || "Customer" : "You"}</span>
                           <span>•</span>
-                          <span>{formatMessageTime(msg.createdAt)}</span>
+                          <span className="font-mono">{formatMessageTime(msg.createdAt)}</span>
                         </div>
                       </div>
                     );

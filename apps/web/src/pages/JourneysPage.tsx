@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { api } from "../lib/api";
+import { formatLabel } from "../lib/formatLabel";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import {
   FriendlyStep,
@@ -413,7 +414,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
             {/* Step Header */}
             <div className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-crm-border/60">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="w-5 h-5 rounded-full bg-crm-accentSubtle text-crm-accent text-caption font-mono font-bold flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-crm-accentSubtle text-crm-accent text-caption font-medium flex items-center justify-center">
                   {index + 1}
                 </span>
                 <span className="text-xs font-semibold text-crm-text">
@@ -507,7 +508,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                     </select>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 text-caption text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200/60 font-mono">
+                <div className="flex items-center gap-1.5 text-caption text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200/60">
                   <Clock className="w-3 h-3 text-amber-600 shrink-0" />
                   <span>
                     Pauses for {step.amount} {step.unit} before executing subsequent steps.
@@ -597,10 +598,10 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                   {selectedTemplate && (
                     <div className="pt-2 border-t border-crm-border/60 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-caption font-semibold uppercase tracking-wider text-crm-textSecondary flex items-center gap-1.5">
-                          <span>Template Variable Mapping</span>
+                        <span className="text-xs font-medium text-crm-textSecondary flex items-center gap-1.5">
+                          <span>Template variable mapping</span>
                           {placeholders.length > 0 && (
-                            <span className="font-mono text-caption bg-crm-subtle px-1.5 py-0.5 rounded border border-crm-border">
+                            <span className="text-caption font-medium bg-crm-subtle px-1.5 py-0.5 rounded border border-crm-border">
                               {placeholders.length}
                             </span>
                           )}
@@ -784,7 +785,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                                           };
                                           updateStep(index, { ...step, variableMapping: newMapping });
                                         }}
-                                        className="w-full px-2 py-1 bg-white border border-crm-border rounded text-xs font-mono text-crm-text placeholder-crm-textMuted focus:outline-none focus:border-crm-accent"
+                                        className="w-full px-2 py-1 bg-white border border-crm-border rounded text-xs text-crm-text placeholder-crm-textMuted focus:outline-none focus:border-crm-accent"
                                       />
                                     </div>
                                   )}
@@ -1329,9 +1330,9 @@ export const JourneysPage: React.FC = () => {
         <div className="bg-crm-surface border border-crm-border rounded-lg shadow-sm overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-crm-border bg-crm-elevated/40 text-caption font-mono uppercase text-crm-textSecondary">
-                <th className="py-2.5 px-4 font-medium">Journey Name</th>
-                <th className="py-2.5 px-4 font-medium">Trigger Event</th>
+              <tr className="border-b border-crm-border bg-crm-elevated/40 text-xs text-crm-textSecondary">
+                <th className="py-2.5 px-4 font-medium">Journey name</th>
+                <th className="py-2.5 px-4 font-medium">Trigger event</th>
                 <th className="py-2.5 px-4 font-medium">Status</th>
                 <th className="py-2.5 px-4 font-medium">Steps</th>
                 <th className="py-2.5 px-4 font-medium">Created</th>
@@ -1341,7 +1342,7 @@ export const JourneysPage: React.FC = () => {
             <tbody className="divide-y divide-crm-border text-xs text-crm-text">
               {filteredJourneys.map((journey) => {
                 const triggerLabel =
-                  TRIGGER_LABELS[journey.triggerEvent] || journey.triggerEvent;
+                  TRIGGER_LABELS[journey.triggerEvent] || formatLabel(journey.triggerEvent);
                 const stepCount = getStepCount(journey);
                 const isActionBusy = !!actionLoading[journey.id];
 
@@ -1363,24 +1364,24 @@ export const JourneysPage: React.FC = () => {
                       </div>
                     </td>
                     <td className="py-3 px-4 text-crm-textSecondary">
-                      <span className="inline-flex items-center gap-1 font-mono text-caption bg-crm-subtle px-2 py-0.5 rounded border border-crm-border">
+                      <span className="inline-flex items-center gap-1 text-caption font-medium bg-crm-subtle px-2 py-0.5 rounded border border-crm-border">
                         {triggerLabel}
                       </span>
                     </td>
                     <td className="py-3 px-4">
                       {journey.status === "active" ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-caption font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-caption font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           Active
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-caption font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-caption font-medium bg-amber-50 text-amber-700 border border-amber-200">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                           Paused
                         </span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-crm-textSecondary font-mono text-caption">
+                    <td className="py-3 px-4 text-crm-textSecondary text-caption">
                       {stepCount} {stepCount === 1 ? "step" : "steps"}
                     </td>
                     <td className="py-3 px-4 text-crm-textSecondary text-caption">

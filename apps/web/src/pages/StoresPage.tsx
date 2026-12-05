@@ -275,7 +275,7 @@ export const StoresPage: React.FC = () => {
     const s = status.toLowerCase();
     if (s === "connected") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
           <span className="w-1.5 h-1.5 rounded-full bg-crm-success" />
           <span>Connected</span>
         </span>
@@ -283,7 +283,7 @@ export const StoresPage: React.FC = () => {
     }
 
     return (
-      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-amber-50 text-amber-700 border border-amber-200">
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-amber-50 text-amber-700 border border-amber-200">
         <Clock className="w-3 h-3 text-amber-600" />
         <span className="capitalize">{status}</span>
       </span>
@@ -358,7 +358,7 @@ export const StoresPage: React.FC = () => {
               className="w-full pl-8 pr-3 py-1.5 bg-crm-bg border border-crm-border rounded-md text-xs text-crm-text placeholder-crm-textMuted focus:outline-none focus:border-crm-accent focus:ring-1 focus:ring-crm-accent transition-colors"
             />
           </div>
-          <div className="text-xs font-mono text-crm-textSecondary">
+          <div className="text-xs text-crm-textSecondary">
             {filteredStores.length} {filteredStores.length === 1 ? "store" : "stores"}
           </div>
         </div>
@@ -367,7 +367,7 @@ export const StoresPage: React.FC = () => {
         {loading ? (
           <div className="py-16 flex flex-col items-center justify-center text-center">
             <Loader2 className="w-6 h-6 text-crm-accent animate-spin mb-2" />
-            <p className="text-xs font-mono text-crm-textSecondary uppercase tracking-wider">
+            <p className="text-xs font-medium text-crm-textSecondary">
               Loading stores...
             </p>
           </div>
@@ -417,7 +417,7 @@ export const StoresPage: React.FC = () => {
                         {renderStatusBadge(store.status)}
                       </div>
 
-                      <div className="flex items-center gap-4 text-caption font-mono text-crm-textSecondary flex-wrap">
+                      <div className="flex items-center gap-4 text-caption text-crm-textSecondary flex-wrap">
                         <span>Connected: {formatDate(store.createdAt)}</span>
                       </div>
 
@@ -458,13 +458,13 @@ export const StoresPage: React.FC = () => {
                           Treat Shopify SMS marketing consent as WhatsApp consent
                         </span>
                         <span
-                          className={`text-caption font-mono px-1.5 py-0.5 rounded ${
+                          className={`text-caption font-medium px-1.5 py-0.5 rounded ${
                             smsConsentOn
                               ? "bg-crm-successBg text-crm-success border border-crm-successBorder font-semibold"
                               : "bg-gray-100 text-gray-600 border border-gray-200"
                           }`}
                         >
-                          {smsConsentOn ? "ON (DEFAULT)" : "OFF"}
+                          {smsConsentOn ? "On (default)" : "Off"}
                         </span>
                       </div>
                       <p className="text-caption text-crm-textSecondary leading-relaxed">
@@ -534,7 +534,7 @@ export const StoresPage: React.FC = () => {
 
             <form onSubmit={handleConnectSubmit} className="mt-4 space-y-4">
               <div>
-                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                <label className="block text-xs font-medium text-crm-textSecondary mb-1">
                   Shopify store domain <span className="text-red-500">*</span>
                 </label>
                 <input

@@ -199,7 +199,7 @@ export const DashboardPage: React.FC = () => {
 
     if (s === "completed") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
           <CheckCircle2 className="w-3 h-3 text-crm-success" />
           <span>Completed</span>
         </span>
@@ -208,7 +208,7 @@ export const DashboardPage: React.FC = () => {
 
     if (s === "sending") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-amber-50 text-amber-700 border border-amber-200">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-amber-50 text-amber-700 border border-amber-200">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
@@ -220,7 +220,7 @@ export const DashboardPage: React.FC = () => {
 
     if (s === "queued") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-blue-50 text-blue-700 border border-blue-200">
           <Clock className="w-3 h-3 text-blue-600 animate-spin" />
           <span>Queued</span>
         </span>
@@ -229,7 +229,7 @@ export const DashboardPage: React.FC = () => {
 
     if (s === "cancelled") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-red-50 text-red-700 border border-red-200">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-red-50 text-red-700 border border-red-200">
           <XCircle className="w-3 h-3 text-red-600" />
           <span>Cancelled</span>
         </span>
@@ -237,7 +237,7 @@ export const DashboardPage: React.FC = () => {
     }
 
     return (
-      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
         <FileText className="w-3 h-3 text-crm-textMuted" />
         <span>Draft</span>
       </span>
@@ -253,14 +253,14 @@ export const DashboardPage: React.FC = () => {
             <h1 className="text-xl font-heading font-semibold text-crm-text tracking-tight">
               {workspace?.name || "Workspace"}
             </h1>
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono uppercase tracking-wider bg-crm-successBg text-crm-success border border-crm-successBorder font-medium">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption bg-crm-successBg text-crm-success border border-crm-successBorder font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-crm-success" />
               Connected
             </span>
           </div>
           <p className="text-xs text-crm-textSecondary mt-1">
             Workspace session active for{" "}
-            <span className="text-crm-text font-mono font-medium">
+            <span className="text-crm-text font-medium">
               {user?.email || "Current User"}
             </span>
             .
@@ -304,7 +304,7 @@ export const DashboardPage: React.FC = () => {
       {loading ? (
         <div className="py-20 flex flex-col items-center justify-center text-center bg-crm-surface border border-crm-border rounded-xl shadow-sm">
           <Loader2 className="w-6 h-6 text-crm-accent animate-spin mb-2" />
-          <p className="text-xs font-mono text-crm-textSecondary uppercase tracking-wider">
+          <p className="text-xs font-medium text-crm-textSecondary">
             Loading dashboard metrics...
           </p>
         </div>
@@ -315,8 +315,8 @@ export const DashboardPage: React.FC = () => {
             {/* Total Contacts Card */}
             <div className="p-5 rounded-xl bg-crm-surface border border-crm-border space-y-3 shadow-sm flex flex-col justify-between">
               <div className="flex items-center justify-between text-crm-textSecondary">
-                <span className="text-caption font-mono uppercase tracking-wider">
-                  Total Contacts
+                <span className="text-xs font-medium">
+                  Total contacts
                 </span>
                 <div className="w-7 h-7 rounded-md bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-crm-accent">
                   <Users className="w-4 h-4" />
@@ -324,17 +324,17 @@ export const DashboardPage: React.FC = () => {
               </div>
 
               <div>
-                <div className="text-2xl font-heading font-bold text-crm-text tracking-tight font-mono">
+                <div className="text-2xl font-heading font-bold text-crm-text tracking-tight">
                   {totalContacts.toLocaleString()}
                 </div>
-                <div className="text-caption font-mono text-crm-textSecondary mt-0.5">
+                <div className="text-caption text-crm-textSecondary mt-0.5">
                   Audience database
                 </div>
               </div>
 
               <div className="pt-2 border-t border-crm-border flex items-center justify-between text-caption">
                 <span className="text-crm-textSecondary">Opted-in</span>
-                <span className="font-mono text-crm-success font-medium">
+                <span className="text-crm-success font-medium">
                   {optedInCount.toLocaleString()} ({totalContacts > 0 ? Math.round((optedInCount / totalContacts) * 100) : 0}%)
                 </span>
               </div>
@@ -343,8 +343,8 @@ export const DashboardPage: React.FC = () => {
             {/* Active Channels Card */}
             <div className="p-5 rounded-xl bg-crm-surface border border-crm-border space-y-3 shadow-sm flex flex-col justify-between">
               <div className="flex items-center justify-between text-crm-textSecondary">
-                <span className="text-caption font-mono uppercase tracking-wider">
-                  Active Channels
+                <span className="text-xs font-medium">
+                  Active channels
                 </span>
                 <div className="w-7 h-7 rounded-md bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-crm-accent">
                   <Radio className="w-4 h-4" />
@@ -352,17 +352,17 @@ export const DashboardPage: React.FC = () => {
               </div>
 
               <div>
-                <div className="text-2xl font-heading font-bold text-crm-text tracking-tight font-mono">
+                <div className="text-2xl font-heading font-bold text-crm-text tracking-tight">
                   {activeChannels.length}
                 </div>
-                <div className="text-caption font-mono text-crm-textSecondary mt-0.5">
+                <div className="text-caption text-crm-textSecondary mt-0.5">
                   WhatsApp Cloud API
                 </div>
               </div>
 
               <div className="pt-2 border-t border-crm-border flex items-center justify-between text-caption">
                 <span className="text-crm-textSecondary">Total</span>
-                <span className="font-mono text-crm-text font-medium">
+                <span className="text-crm-text font-medium">
                   {channels.length} {channels.length === 1 ? "channel" : "channels"}
                 </span>
               </div>
@@ -371,7 +371,7 @@ export const DashboardPage: React.FC = () => {
             {/* Campaigns This Month Card */}
             <div className="p-5 rounded-xl bg-crm-surface border border-crm-border space-y-3 shadow-sm flex flex-col justify-between">
               <div className="flex items-center justify-between text-crm-textSecondary">
-                <span className="text-caption font-mono uppercase tracking-wider">
+                <span className="text-xs font-medium">
                   Campaigns (MTD)
                 </span>
                 <div className="w-7 h-7 rounded-md bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-crm-accent">
@@ -380,17 +380,17 @@ export const DashboardPage: React.FC = () => {
               </div>
 
               <div>
-                <div className="text-2xl font-heading font-bold text-crm-text tracking-tight font-mono">
+                <div className="text-2xl font-heading font-bold text-crm-text tracking-tight">
                   {campaignsThisMonth.length}
                 </div>
-                <div className="text-caption font-mono text-crm-textSecondary mt-0.5">
+                <div className="text-caption text-crm-textSecondary mt-0.5">
                   {totalSentThisMonth.toLocaleString()} sent • {totalFailedThisMonth.toLocaleString()} failed
                 </div>
               </div>
 
               <div className="pt-2 border-t border-crm-border flex items-center justify-between text-caption">
                 <span className="text-crm-textSecondary">Delivery Rate</span>
-                <span className="font-mono text-crm-success font-medium">
+                <span className="text-crm-success font-medium">
                   {totalSentThisMonth + totalFailedThisMonth > 0
                     ? `${Math.round(
                         (totalSentThisMonth /
@@ -405,7 +405,7 @@ export const DashboardPage: React.FC = () => {
             {/* Spend This Month Card */}
             <div className="p-5 rounded-xl bg-crm-surface border border-crm-border space-y-3 shadow-sm flex flex-col justify-between">
               <div className="flex items-center justify-between text-crm-textSecondary">
-                <span className="text-caption font-mono uppercase tracking-wider">
+                <span className="text-xs font-medium">
                   Spend (MTD)
                 </span>
                 <div className="w-7 h-7 rounded-md bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-crm-accent">
@@ -421,15 +421,15 @@ export const DashboardPage: React.FC = () => {
                 <div className="text-2xl font-heading font-bold text-crm-text tracking-tight">
                   {formatCurrency(numericSpend, currency)}
                 </div>
-                <div className="text-caption font-mono text-crm-textSecondary mt-0.5">
+                <div className="text-caption text-crm-textSecondary mt-0.5">
                   {usage?.messageCount?.toLocaleString() ?? 0} messages billed
                 </div>
               </div>
 
               <div className="pt-2 border-t border-crm-border flex items-center justify-between text-caption">
                 <span className="text-crm-textSecondary">Currency</span>
-                <span className="font-mono text-crm-text font-medium uppercase">
-                  {currency}
+                <span className="text-crm-text font-medium">
+                  {(currency || "INR").toUpperCase()}
                 </span>
               </div>
             </div>
@@ -437,8 +437,8 @@ export const DashboardPage: React.FC = () => {
             {/* Active Journeys Card */}
             <div className="p-5 rounded-xl bg-crm-surface border border-crm-border space-y-3 shadow-sm flex flex-col justify-between">
               <div className="flex items-center justify-between text-crm-textSecondary">
-                <span className="text-caption font-mono uppercase tracking-wider">
-                  Active Journeys
+                <span className="text-xs font-medium">
+                  Active journeys
                 </span>
                 <div className="w-7 h-7 rounded-md bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-crm-accent">
                   <GitBranch className="w-4 h-4" />
@@ -446,17 +446,17 @@ export const DashboardPage: React.FC = () => {
               </div>
 
               <div>
-                <div className="text-2xl font-heading font-bold text-crm-text tracking-tight font-mono">
+                <div className="text-2xl font-heading font-bold text-crm-text tracking-tight">
                   {activeJourneys.length}
                 </div>
-                <div className="text-caption font-mono text-crm-textSecondary mt-0.5">
+                <div className="text-caption text-crm-textSecondary mt-0.5">
                   Automated sequences
                 </div>
               </div>
 
               <div className="pt-2 border-t border-crm-border flex items-center justify-between text-caption">
                 <span className="text-crm-textSecondary">Total</span>
-                <span className="font-mono text-crm-text font-medium">
+                <span className="text-crm-text font-medium">
                   {journeys.length} {journeys.length === 1 ? "journey" : "journeys"}
                 </span>
               </div>
@@ -507,8 +507,8 @@ export const DashboardPage: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-crm-border bg-crm-elevated/40 text-caption font-mono uppercase text-crm-textSecondary">
-                      <th className="py-2.5 px-5 font-medium">Campaign Name</th>
+                    <tr className="border-b border-crm-border bg-crm-elevated/40 text-xs text-crm-textSecondary">
+                      <th className="py-2.5 px-5 font-medium">Campaign name</th>
                       <th className="py-2.5 px-5 font-medium">Status</th>
                       <th className="py-2.5 px-5 font-medium text-right">Sent / Total</th>
                       <th className="py-2.5 px-5 font-medium text-right">Created</th>
@@ -523,7 +523,7 @@ export const DashboardPage: React.FC = () => {
                         <td className="py-3 px-5 font-medium text-crm-text">
                           <Link
                             to="/campaigns"
-                            className="hover:text-crm-accent transition-colors font-mono"
+                            className="hover:text-crm-accent transition-colors"
                           >
                             {c.name}
                           </Link>
@@ -531,14 +531,14 @@ export const DashboardPage: React.FC = () => {
                         <td className="py-3 px-5">
                           {renderStatusBadge(c.status)}
                         </td>
-                        <td className="py-3 px-5 font-mono text-right text-crm-textSecondary">
+                        <td className="py-3 px-5 text-right text-crm-textSecondary">
                           <span className="font-medium text-crm-text">
                             {(c.sentCount ?? 0).toLocaleString()}
                           </span>
                           <span className="text-crm-textMuted"> / </span>
                           <span>{(c.totalRecipients ?? 0).toLocaleString()}</span>
                         </td>
-                        <td className="py-3 px-5 text-right font-mono text-caption text-crm-textSecondary">
+                        <td className="py-3 px-5 text-right text-caption text-crm-textSecondary">
                           {formatDate(c.createdAt)}
                         </td>
                       </tr>

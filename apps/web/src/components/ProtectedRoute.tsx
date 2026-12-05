@@ -11,7 +11,7 @@ export const ProtectedRoute: React.FC = () => {
       <div className="min-h-screen bg-crm-bg flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-6 h-6 border-2 border-crm-border border-t-crm-accent rounded-full animate-spin" />
-          <span className="text-xs font-mono text-crm-textSecondary tracking-wider uppercase">
+          <span className="text-xs font-medium text-crm-textSecondary">
             Verifying session...
           </span>
         </div>

@@ -231,7 +231,7 @@ export const ChannelsPage: React.FC = () => {
     const s = status.toLowerCase();
     if (s === "active" || s === "connected") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
           <span className="w-1.5 h-1.5 rounded-full bg-crm-success" />
           <span className="capitalize">{status}</span>
         </span>
@@ -240,7 +240,7 @@ export const ChannelsPage: React.FC = () => {
 
     if (s === "pending") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-amber-50 text-amber-700 border border-amber-200">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-amber-50 text-amber-700 border border-amber-200">
           <Clock className="w-3 h-3 text-amber-600" />
           <span className="capitalize">{status}</span>
         </span>
@@ -249,7 +249,7 @@ export const ChannelsPage: React.FC = () => {
 
     if (s === "disconnected") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
           <span className="w-1.5 h-1.5 rounded-full bg-crm-textMuted" />
           <span>Disconnected</span>
         </span>
@@ -257,7 +257,7 @@ export const ChannelsPage: React.FC = () => {
     }
 
     return (
-      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
         <span className="w-1.5 h-1.5 rounded-full bg-crm-textMuted" />
         <span className="capitalize">{status}</span>
       </span>
@@ -273,7 +273,7 @@ export const ChannelsPage: React.FC = () => {
             <h1 className="text-xl font-heading font-semibold text-crm-text tracking-tight">
               Channels
             </h1>
-            <span className="px-2 py-0.5 rounded text-caption font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
+            <span className="px-2 py-0.5 rounded text-caption text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
               {channels.length} {channels.length === 1 ? "channel" : "channels"}
             </span>
           </div>
@@ -338,15 +338,15 @@ export const ChannelsPage: React.FC = () => {
       {/* Connected Channels List */}
       <div className="bg-crm-surface border border-crm-border rounded-xl shadow-sm overflow-hidden">
         <div className="px-5 py-3.5 border-b border-crm-border flex items-center justify-between">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-crm-textSecondary font-medium">
-            Connected Channels
+          <h2 className="text-xs text-crm-textSecondary font-medium">
+            Connected channels
           </h2>
         </div>
 
         {loading ? (
           <div className="py-16 flex flex-col items-center justify-center text-center">
             <Loader2 className="w-6 h-6 text-crm-accent animate-spin mb-2" />
-            <p className="text-xs font-mono text-crm-textSecondary uppercase tracking-wider">
+            <p className="text-xs font-medium text-crm-textSecondary">
               Loading channels...
             </p>
           </div>
@@ -395,17 +395,17 @@ export const ChannelsPage: React.FC = () => {
                           {channel.phoneNumber || "No phone number"}
                         </span>
                         {renderStatusBadge(channel.status)}
-                        <span className="px-1.5 py-0.5 rounded text-caption font-mono text-crm-textMuted bg-crm-elevated border border-crm-border">
+                        <span className="px-1.5 py-0.5 rounded text-caption font-medium text-crm-textMuted bg-crm-elevated border border-crm-border">
                           {channel.provider} / {channel.type}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-4 text-caption font-mono text-crm-textSecondary flex-wrap">
+                      <div className="flex items-center gap-4 text-caption text-crm-textSecondary flex-wrap">
                         {channel.wabaId && (
-                          <span>WABA ID: <span className="text-crm-text">{channel.wabaId}</span></span>
+                          <span>WABA ID: <span className="text-crm-text font-mono">{channel.wabaId}</span></span>
                         )}
                         {channel.phoneNumberId && (
-                          <span>Phone ID: <span className="text-crm-text">{channel.phoneNumberId}</span></span>
+                          <span>Phone ID: <span className="text-crm-text font-mono">{channel.phoneNumberId}</span></span>
                         )}
                         <span>Added: {formatDate(channel.createdAt)}</span>
                       </div>
@@ -491,7 +491,7 @@ export const ChannelsPage: React.FC = () => {
 
             <form onSubmit={handleConnectSubmit} className="mt-4 space-y-3.5">
               <div>
-                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                <label className="block text-xs font-medium text-crm-textSecondary mb-1">
                   WhatsApp Business Account ID <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -505,8 +505,8 @@ export const ChannelsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
-                  Phone Number ID <span className="text-red-500">*</span>
+                <label className="block text-xs font-medium text-crm-textSecondary mb-1">
+                  Phone number ID <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -519,8 +519,8 @@ export const ChannelsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
-                  Phone Number <span className="text-red-500">*</span>
+                <label className="block text-xs font-medium text-crm-textSecondary mb-1">
+                  Phone number <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -533,8 +533,8 @@ export const ChannelsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
-                  Access Token <span className="text-red-500">*</span>
+                <label className="block text-xs font-medium text-crm-textSecondary mb-1">
+                  Access token <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="password"
@@ -633,8 +633,8 @@ export const ChannelsPage: React.FC = () => {
 
             <form onSubmit={handleReplaceTokenSubmit} className="mt-4 space-y-3.5">
               <div>
-                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
-                  Access Token <span className="text-red-500">*</span>
+                <label className="block text-xs font-medium text-crm-textSecondary mb-1">
+                  Access token <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="password"

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { api } from "../lib/api";
+import { formatLabel } from "../lib/formatLabel";
 import {
   Activity,
   CheckCircle2,
@@ -69,17 +70,17 @@ export const StoreHealthPanel: React.FC<StoreHealthPanelProps> = ({
           {!loading && checks.length > 0 && (
             <div className="flex items-center gap-1.5 ml-1">
               {errorCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded text-caption font-mono font-bold bg-red-50 text-red-700 border border-red-200">
+                <span className="px-1.5 py-0.2 rounded text-caption font-medium bg-red-50 text-red-700 border border-red-200">
                   {errorCount} Error{errorCount > 1 ? "s" : ""}
                 </span>
               )}
               {warnCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded text-caption font-mono font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                <span className="px-1.5 py-0.2 rounded text-caption font-medium bg-amber-50 text-amber-700 border border-amber-200">
                   {warnCount} Warn{warnCount > 1 ? "s" : ""}
                 </span>
               )}
               {errorCount === 0 && warnCount === 0 && (
-                <span className="px-1.5 py-0.2 rounded text-caption font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="px-1.5 py-0.2 rounded text-caption font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                   {okCount} OK
                 </span>
               )}
@@ -121,7 +122,7 @@ export const StoreHealthPanel: React.FC<StoreHealthPanelProps> = ({
       {!collapsed && (
         <div className="p-3 space-y-2">
           {loading && checks.length === 0 ? (
-            <div className="py-4 flex items-center justify-center gap-2 text-xs font-mono text-crm-textSecondary">
+            <div className="py-4 flex items-center justify-center gap-2 text-xs text-crm-textSecondary">
               <Loader2 className="w-4 h-4 text-crm-accent animate-spin" />
               <span>Running health checks...</span>
             </div>
@@ -164,9 +165,9 @@ export const StoreHealthPanel: React.FC<StoreHealthPanelProps> = ({
                         </span>
                       </div>
                       <span
-                        className={`inline-flex items-center px-1.5 py-0.2 rounded text-caption font-mono uppercase font-bold border ${badgeClass} shrink-0`}
+                        className={`inline-flex items-center px-1.5 py-0.2 rounded text-caption font-medium border ${badgeClass} shrink-0`}
                       >
-                        {check.status}
+                        {check.status.toLowerCase() === "ok" ? "OK" : formatLabel(check.status)}
                       </span>
                     </div>
 

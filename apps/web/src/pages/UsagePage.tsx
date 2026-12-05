@@ -221,7 +221,7 @@ export const UsagePage: React.FC = () => {
               <h1 className="text-xl font-heading font-semibold text-crm-text tracking-tight">
                 Usage & Costs
               </h1>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
                 <Calendar className="w-3 h-3 text-crm-accent" />
                 <span>{resolvedRange.label}</span>
                 {isFetchingWithPreviousData && (
@@ -281,7 +281,7 @@ export const UsagePage: React.FC = () => {
               <div className="flex flex-col gap-1">
                 <label
                   htmlFor="usage-range-from"
-                  className="text-caption font-mono uppercase tracking-wider text-crm-textSecondary"
+                  className="text-xs font-medium text-crm-textSecondary"
                 >
                   From
                 </label>
@@ -290,14 +290,14 @@ export const UsagePage: React.FC = () => {
                   type="date"
                   value={customFrom}
                   onChange={(e) => setCustomFrom(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-md bg-crm-surface border border-crm-border text-xs font-mono text-crm-text focus:outline-none focus:border-crm-accent"
+                  className="px-2.5 py-1.5 rounded-md bg-crm-surface border border-crm-border text-xs text-crm-text focus:outline-none focus:border-crm-accent"
                 />
               </div>
 
               <div className="flex flex-col gap-1">
                 <label
                   htmlFor="usage-range-to"
-                  className="text-caption font-mono uppercase tracking-wider text-crm-textSecondary"
+                  className="text-xs font-medium text-crm-textSecondary"
                 >
                   To
                 </label>
@@ -306,7 +306,7 @@ export const UsagePage: React.FC = () => {
                   type="date"
                   value={customTo}
                   onChange={(e) => setCustomTo(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-md bg-crm-surface border border-crm-border text-xs font-mono text-crm-text focus:outline-none focus:border-crm-accent"
+                  className="px-2.5 py-1.5 rounded-md bg-crm-surface border border-crm-border text-xs text-crm-text focus:outline-none focus:border-crm-accent"
                 />
               </div>
 
@@ -339,7 +339,7 @@ export const UsagePage: React.FC = () => {
       {(loading || refreshing) && !data ? (
         <div className="py-20 flex flex-col items-center justify-center text-center bg-crm-surface border border-crm-border rounded-xl shadow-sm">
           <Loader2 className="w-6 h-6 text-crm-accent animate-spin mb-2" />
-          <p className="text-xs font-mono text-crm-textSecondary uppercase tracking-wider">
+          <p className="text-xs font-medium text-crm-textSecondary">
             Loading usage data...
           </p>
         </div>
@@ -350,8 +350,8 @@ export const UsagePage: React.FC = () => {
             {/* Total Spend Card */}
             <div className="p-5 rounded-xl bg-crm-surface border border-crm-border space-y-3 shadow-sm">
               <div className="flex items-center justify-between text-crm-textSecondary">
-                <span className="text-caption font-mono uppercase tracking-wider">
-                  Total Spend
+                <span className="text-xs font-medium">
+                  Total spend
                 </span>
                 <div className="w-7 h-7 rounded-md bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-crm-accent">
                   {currency === "INR" ? (
@@ -366,15 +366,15 @@ export const UsagePage: React.FC = () => {
                 <div className="text-2xl font-heading font-bold text-crm-text tracking-tight">
                   {formatCurrency(numericSpend, currency)}
                 </div>
-                <div className="text-caption font-mono text-crm-textSecondary mt-0.5">
+                <div className="text-caption text-crm-textSecondary mt-0.5">
                   {resolvedRange.label}
                 </div>
               </div>
 
               <div className="pt-2 border-t border-crm-border flex items-center justify-between text-caption">
                 <span className="text-crm-textSecondary">Currency</span>
-                <span className="font-mono text-crm-text font-medium uppercase">
-                  {currency}
+                <span className="text-crm-text font-medium">
+                  {(currency || "INR").toUpperCase()}
                 </span>
               </div>
             </div>
@@ -382,8 +382,8 @@ export const UsagePage: React.FC = () => {
             {/* Total Messages Sent Card */}
             <div className="p-5 rounded-xl bg-crm-surface border border-crm-border space-y-3 shadow-sm">
               <div className="flex items-center justify-between text-crm-textSecondary">
-                <span className="text-caption font-mono uppercase tracking-wider">
-                  Messages Billed
+                <span className="text-xs font-medium">
+                  Messages billed
                 </span>
                 <div className="w-7 h-7 rounded-md bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-crm-accent">
                   <Send className="w-4 h-4" />
@@ -391,17 +391,17 @@ export const UsagePage: React.FC = () => {
               </div>
 
               <div>
-                <div className="text-2xl font-heading font-bold text-crm-text tracking-tight font-mono">
+                <div className="text-2xl font-heading font-bold text-crm-text tracking-tight">
                   {messageCount.toLocaleString()}
                 </div>
-                <div className="text-caption font-mono text-crm-textSecondary mt-0.5">
+                <div className="text-caption text-crm-textSecondary mt-0.5">
                   Outbound WhatsApp messages
                 </div>
               </div>
 
               <div className="pt-2 border-t border-crm-border flex items-center justify-between text-caption">
                 <span className="text-crm-textSecondary">Status</span>
-                <span className="font-mono text-crm-success font-medium">
+                <span className="text-crm-success font-medium">
                   {messageCount > 0 ? "Active" : "No Activity"}
                 </span>
               </div>
@@ -410,8 +410,8 @@ export const UsagePage: React.FC = () => {
             {/* Average Cost per Message Card */}
             <div className="p-5 rounded-xl bg-crm-surface border border-crm-border space-y-3 shadow-sm">
               <div className="flex items-center justify-between text-crm-textSecondary">
-                <span className="text-caption font-mono uppercase tracking-wider">
-                  Avg. Cost / Message
+                <span className="text-xs font-medium">
+                  Avg. cost / message
                 </span>
                 <div className="w-7 h-7 rounded-md bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-crm-accent">
                   <TrendingUp className="w-4 h-4" />
@@ -422,14 +422,14 @@ export const UsagePage: React.FC = () => {
                 <div className="text-2xl font-heading font-bold text-crm-text tracking-tight">
                   {messageCount > 0 ? formatCurrency(avgCostPerMessage, currency) : "—"}
                 </div>
-                <div className="text-caption font-mono text-crm-textSecondary mt-0.5">
+                <div className="text-caption text-crm-textSecondary mt-0.5">
                   Blended conversation rate
                 </div>
               </div>
 
               <div className="pt-2 border-t border-crm-border flex items-center justify-between text-caption">
                 <span className="text-crm-textSecondary">Rate Model</span>
-                <span className="font-mono text-crm-text font-medium">Meta Cloud API</span>
+                <span className="text-crm-text font-medium">Meta Cloud API</span>
               </div>
             </div>
           </div>
@@ -451,10 +451,10 @@ export const UsagePage: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-crm-border bg-crm-elevated/40 text-caption font-mono uppercase text-crm-textSecondary">
+                    <tr className="border-b border-crm-border bg-crm-elevated/40 text-xs text-crm-textSecondary">
                       <th className="py-2.5 px-5 font-medium">Category</th>
-                      <th className="py-2.5 px-5 font-medium text-right">Messages Billed</th>
-                      <th className="py-2.5 px-5 font-medium text-right">Total Spend</th>
+                      <th className="py-2.5 px-5 font-medium text-right">Messages billed</th>
+                      <th className="py-2.5 px-5 font-medium text-right">Total spend</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-crm-border text-xs text-crm-text">
@@ -476,10 +476,10 @@ export const UsagePage: React.FC = () => {
                           <td className="py-3 px-5 font-medium text-crm-text">
                             <span className="capitalize">{categoryLabel}</span>
                           </td>
-                          <td className="py-3 px-5 font-mono text-right text-crm-textSecondary">
+                          <td className="py-3 px-5 text-right text-crm-textSecondary">
                             {item.messageCount.toLocaleString()}
                           </td>
-                          <td className="py-3 px-5 font-mono font-medium text-right text-crm-text">
+                          <td className="py-3 px-5 font-medium text-right text-crm-text">
                             {formatCurrency(itemSpend, currency)}
                           </td>
                         </tr>
@@ -497,9 +497,9 @@ export const UsagePage: React.FC = () => {
 
           {/* Pricing Info & Guidance Card */}
           <div className="p-5 rounded-xl bg-crm-surface border border-crm-border shadow-sm space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-crm-textSecondary font-medium">
+            <div className="flex items-center gap-2 text-xs text-crm-textSecondary font-medium">
               <Info className="w-4 h-4 text-crm-accent" />
-              <span>WhatsApp Cloud API Billing Overview</span>
+              <span>WhatsApp Cloud API billing overview</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
