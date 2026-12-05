@@ -424,7 +424,6 @@ export async function sendTemplateMessage(params: {
   });
 
 
-
   const response = await fetch(`${META_GRAPH_BASE_URL}/${phoneNumberId}/messages`, {
     method: "POST",
     headers: {
