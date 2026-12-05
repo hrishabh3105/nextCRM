@@ -124,9 +124,11 @@ export const DashboardLayout: React.FC = () => {
                 <div className="text-[11px] font-medium text-crm-text truncate max-w-[120px]">
                   {user?.email || "Authenticated"}
                 </div>
-                <div className="text-[9px] font-mono text-crm-textSecondary truncate">
-                  httpOnly session
-                </div>
+                {workspace?.role && (
+                  <div className="text-xs text-crm-textSecondary truncate">
+                    {workspace.role.charAt(0).toUpperCase() + workspace.role.slice(1).toLowerCase()}
+                  </div>
+                )}
               </div>
             </div>
 

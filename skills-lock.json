@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "gemini-frontend-design": {
+      "source": "google-gemini/demolab",
+      "sourceType": "github",
+      "skillPath": "skills/gemini-frontend-design/SKILL.md",
+      "computedHash": "2f123e93debe9bc50ccd529cc995d44ec70098023a0009e5eb447caae9bdf7ce"
+    }
+  }
+}
