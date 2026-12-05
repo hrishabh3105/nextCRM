@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { api, ApiError } from "../lib/api";
+import { GettingStartedChecklist } from "../components/GettingStartedChecklist";
 import {
   Users,
   Radio,
@@ -310,6 +311,14 @@ export const DashboardPage: React.FC = () => {
         </div>
       ) : (
         <>
+          {!error && (
+            <GettingStartedChecklist
+              channels={channels}
+              contacts={contacts}
+              campaigns={campaigns}
+            />
+          )}
+
           {/* 5-Card Metrics Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             {/* Total Contacts Card */}

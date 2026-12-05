@@ -1,7 +1,9 @@
-import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import React, { Suspense, lazy, useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api, ApiError } from "../lib/api";
+import type { DailyUsagePoint, SpendChartMetric } from "../components/SpendChart";
 import {
+  MAX_DAILY_CHART_MS,
   USAGE_RANGE_OPTIONS,
   UsageRangeKey,
   UsageRangeSelection,
@@ -36,6 +38,16 @@ export interface UsageCosts {
   periodEnd?: string;
   byCategory?: CategorySpend[];
 }
+
+export interface UsageDailyResponse {
+  days: DailyUsagePoint[];
+  currency: string;
+  periodStart: string;
+  periodEnd: string;
+  tz: string;
+}
+
+const SpendChart = lazy(() => import("../components/SpendChart"));
 
 function formatCurrency(amount: number, currency = "INR"): string {
   // If fractional subunit exists (e.g. ₹0.115 or $0.0325), display up to 4 decimal places
@@ -73,6 +85,10 @@ export const UsagePage: React.FC = () => {
   );
 
   const [data, setData] = useState<UsageCosts | null>(null);
+  const [dailyData, setDailyData] = useState<UsageDailyResponse | null>(null);
+  const [dailyError, setDailyError] = useState<string | null>(null);
+  const [dailyTooLong, setDailyTooLong] = useState<boolean>(false);
+  const [chartMetric, setChartMetric] = useState<SpendChartMetric>("spend");
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -108,23 +124,77 @@ export const UsagePage: React.FC = () => {
         setLoading(true);
       }
       setError(null);
+      setDailyError(null);
 
       try {
         const range = resolveUsageDateRange(selection);
+        const isRangeTooLong =
+          range.to.getTime() - range.from.getTime() > MAX_DAILY_CHART_MS;
+        setDailyTooLong(isRangeTooLong);
+        if (isRangeTooLong) {
+          setDailyData(null);
+        }
+
         const query = new URLSearchParams({
           from: range.from.toISOString(),
           to: range.to.toISOString(),
         });
-        const response = await api.get<UsageCosts>(
+
+        const costsPromise = api.get<UsageCosts>(
           `/api/v1/usage/costs?${query.toString()}`,
           { signal: controller.signal }
         );
+
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        const dailyQuery = new URLSearchParams({
+          from: range.from.toISOString(),
+          to: range.to.toISOString(),
+          tz,
+        });
+        const dailyPromise = isRangeTooLong
+          ? null
+          : api.get<UsageDailyResponse>(
+              `/api/v1/usage/daily?${dailyQuery.toString()}`,
+              { signal: controller.signal }
+            );
+
+        const [costsResult, dailyResult] = await Promise.all([
+          costsPromise.then(
+            (value) => ({ ok: true as const, value }),
+            (reason) => ({ ok: false as const, reason })
+          ),
+          dailyPromise
+            ? dailyPromise.then(
+                (value) => ({ ok: true as const, value }),
+                (reason) => ({ ok: false as const, reason })
+              )
+            : Promise.resolve(null),
+        ]);
 
         if (requestId !== requestIdRef.current || controller.signal.aborted) {
           return;
         }
 
-        setData(response);
+        if (!costsResult.ok) {
+          throw costsResult.reason;
+        }
+
+        setData(costsResult.value);
+
+        if (dailyResult) {
+          if (dailyResult.ok) {
+            setDailyData(dailyResult.value);
+            setDailyError(null);
+          } else {
+            const err = dailyResult.reason;
+            if (err instanceof ApiError || err instanceof Error) {
+              setDailyError(err.message);
+            } else {
+              setDailyError("Failed to load daily chart data.");
+            }
+            setDailyData(null);
+          }
+        }
       } catch (err) {
         if (
           requestId !== requestIdRef.current ||
@@ -142,6 +212,7 @@ export const UsagePage: React.FC = () => {
           setError("Failed to load usage costs.");
         }
         setData(null);
+        setDailyData(null);
       } finally {
         if (requestId === requestIdRef.current) {
           setLoading(false);
@@ -431,6 +502,75 @@ export const UsagePage: React.FC = () => {
                 <span className="text-crm-textSecondary">Rate Model</span>
                 <span className="text-crm-text font-medium">Meta Cloud API</span>
               </div>
+            </div>
+          </div>
+
+          {/* Daily Spend / Volume Chart */}
+          <div className="rounded-xl bg-crm-surface border border-crm-border shadow-sm overflow-hidden">
+            <div className="p-5 border-b border-crm-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-sm font-heading font-semibold text-crm-text tracking-tight">
+                  Spend over time
+                </h2>
+                <p className="text-xs text-crm-textSecondary mt-0.5">
+                  Daily {chartMetric === "spend" ? "messaging spend" : "messages billed"} for the selected range.
+                </p>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Chart metric"
+                className="inline-flex p-0.5 rounded-lg bg-crm-elevated border border-crm-border self-start sm:self-auto"
+              >
+                <button
+                  type="button"
+                  onClick={() => setChartMetric("spend")}
+                  aria-pressed={chartMetric === "spend"}
+                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crm-accent ${
+                    chartMetric === "spend"
+                      ? "bg-crm-surface text-crm-text shadow-sm"
+                      : "text-crm-textSecondary hover:text-crm-text"
+                  }`}
+                >
+                  Spend
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setChartMetric("messages")}
+                  aria-pressed={chartMetric === "messages"}
+                  className={`px-3 py-1 rounded-md text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crm-accent ${
+                    chartMetric === "messages"
+                      ? "bg-crm-surface text-crm-text shadow-sm"
+                      : "text-crm-textSecondary hover:text-crm-text"
+                  }`}
+                >
+                  Messages
+                </button>
+              </div>
+            </div>
+
+            <div className="p-5">
+              {dailyTooLong ? (
+                <div className="h-[280px] flex items-center justify-center text-xs text-crm-textSecondary text-center px-4">
+                  Choose a range of 93 days or fewer to see the daily chart.
+                </div>
+              ) : dailyError ? (
+                <div className="h-[280px] flex items-center justify-center text-xs text-red-700 text-center px-4">
+                  {dailyError}
+                </div>
+              ) : (
+                <Suspense
+                  fallback={
+                    <div className="h-[280px] w-full rounded-lg bg-crm-elevated/60 animate-pulse" />
+                  }
+                >
+                  <SpendChart
+                    days={dailyData?.days ?? []}
+                    currency={dailyData?.currency || currency}
+                    metric={chartMetric}
+                  />
+                </Suspense>
+              )}
             </div>
           </div>
 

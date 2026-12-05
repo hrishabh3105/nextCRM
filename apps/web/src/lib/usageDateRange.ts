@@ -32,8 +32,10 @@ export const USAGE_RANGE_OPTIONS: ReadonlyArray<{
 ];
 
 export const MAX_USAGE_RANGE_DAYS = 366;
+export const MAX_DAILY_CHART_DAYS = 93;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const MAX_USAGE_RANGE_MS = MAX_USAGE_RANGE_DAYS * MS_PER_DAY;
+export const MAX_DAILY_CHART_MS = MAX_DAILY_CHART_DAYS * MS_PER_DAY;
 
 const PRESET_KEYS = new Set<string>([
   "today",
