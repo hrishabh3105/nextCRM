@@ -1,5 +1,9 @@
 import { Queue } from "bullmq";
-import { CAMPAIGN_DISPATCH_QUEUE, redisConnection } from "@nextcrm/core";
+import {
+  CAMPAIGN_DISPATCH_QUEUE,
+  redisConnection,
+  jobCleanupOptions,
+} from "@nextcrm/core";
 
 export interface CampaignDispatchJobData {
   campaignId: string;
@@ -14,5 +18,6 @@ export const campaignDispatchQueue = new Queue<CampaignDispatchJobData>(
   CAMPAIGN_DISPATCH_QUEUE,
   {
     connection: redisConnection,
+    defaultJobOptions: jobCleanupOptions,
   }
 );

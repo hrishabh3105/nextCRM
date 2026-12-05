@@ -4,6 +4,7 @@ import {
   CAMPAIGN_DISPATCH_QUEUE,
   SEND_MESSAGE_QUEUE,
   redisConnection,
+  jobCleanupOptions,
   forWorkspace,
   evaluateSendPermission,
 } from "@nextcrm/core";
@@ -25,6 +26,7 @@ export interface SendMessageJobData {
  */
 export const sendMessageQueue = new Queue<SendMessageJobData>(SEND_MESSAGE_QUEUE, {
   connection: redisConnection,
+  defaultJobOptions: jobCleanupOptions,
 });
 
 /**

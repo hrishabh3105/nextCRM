@@ -9,6 +9,11 @@ export const redisConnection = {
   url: process.env.REDIS_URL,
 };
 
+export const jobCleanupOptions = {
+  removeOnComplete: { age: 60 * 60 * 24, count: 200 },
+  removeOnFail: { age: 60 * 60 * 24 * 7, count: 500 },
+};
+
 /**
  * Two-Queue Design:
  *
@@ -36,4 +41,5 @@ export interface JourneyTickJobData {
  */
 export const journeyTickQueue = new Queue<JourneyTickJobData>(JOURNEY_TICK_QUEUE, {
   connection: redisConnection,
+  defaultJobOptions: jobCleanupOptions,
 });
