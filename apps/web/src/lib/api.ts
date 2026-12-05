@@ -1,5 +1,6 @@
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:4000";
+export const API_BASE_URL = import.meta.env.PROD
+  ? ""
+  : import.meta.env.VITE_API_BASE_URL || "http://localhost:4000";
 
 export class ApiError extends Error {
   constructor(
@@ -121,8 +122,8 @@ export async function apiRequest<T = unknown>(
       (data && typeof data === "object" && "error" in data && typeof (data as { error: unknown }).error === "string")
         ? (data as { error: string }).error
         : (data && typeof data === "object" && "message" in data && typeof (data as { message: unknown }).message === "string")
-        ? (data as { message: string }).message
-        : `Request failed with status ${response.status}`;
+          ? (data as { message: string }).message
+          : `Request failed with status ${response.status}`;
 
     throw new ApiError(response.status, errorMessage, data);
   }

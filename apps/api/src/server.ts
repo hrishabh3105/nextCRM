@@ -15,8 +15,10 @@ import { storesRouter } from "./routes/stores";
 import { journeysRouter } from "./routes/journeys";
 import { requireAuth } from "./middleware/auth";
 import { errorHandler } from "./middleware/errorHandler";
+import path from "path";
 
 const app = express();
+app.set("trust proxy", 1);
 
 // CORS with credentials (cookies):
 // When credentials: true is configured, browsers strictly mandate a specific, explicit origin
@@ -64,6 +66,16 @@ app.use("/api/v1/conversations", requireAuth, conversationsRouter);
 app.use("/api/v1/usage", requireAuth, usageRouter);
 app.use("/api/v1/stores", requireAuth, storesRouter);
 app.use("/api/v1/journeys", requireAuth, journeysRouter);
+
+if (process.env.NODE_ENV === "production") {
+  const webDist = path.resolve(__dirname, "../../web/dist");
+  app.use(express.static(webDist));
+  // SPA fallback: any non-API route returns index.html so React Router works on refresh
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api") || req.path.startsWith("/webhooks")) return next();
+    res.sendFile(path.join(webDist, "index.html"));
+  });
+}
 
 // Error handling middleware (must be registered last)
 app.use(errorHandler);
