@@ -413,7 +413,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
             {/* Step Header */}
             <div className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-crm-border/60">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="w-5 h-5 rounded-full bg-crm-accentSubtle text-crm-accent text-[11px] font-mono font-bold flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-crm-accentSubtle text-crm-accent text-caption font-mono font-bold flex items-center justify-center">
                   {index + 1}
                 </span>
                 <span className="text-xs font-semibold text-crm-text">
@@ -449,7 +449,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                     !mapping[`button:${dynamicBtn.index}`] &&
                     !mapping["button_url"];
                   return (isMissing || isBtnMissing) ? (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-800 border border-amber-300">
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-caption font-medium bg-amber-50 text-amber-800 border border-amber-300">
                       <AlertCircle className="w-3 h-3 text-amber-600 shrink-0" />
                       Needs variable mapping
                     </span>
@@ -471,7 +471,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
               <div className="space-y-2">
                 <div className="flex flex-wrap items-start gap-2.5">
                   <div className="flex-1 min-w-[120px]">
-                    <label className="block text-[11px] font-medium text-crm-textSecondary mb-1 whitespace-nowrap">
+                    <label className="block text-caption font-medium text-crm-textSecondary mb-1 whitespace-nowrap">
                       Duration Amount
                     </label>
                     <input
@@ -488,7 +488,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                     />
                   </div>
                   <div className="flex-1 min-w-[120px]">
-                    <label className="block text-[11px] font-medium text-crm-textSecondary mb-1 whitespace-nowrap">
+                    <label className="block text-caption font-medium text-crm-textSecondary mb-1 whitespace-nowrap">
                       Time Unit
                     </label>
                     <select
@@ -507,7 +507,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                     </select>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200/60 font-mono">
+                <div className="flex items-center gap-1.5 text-caption text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200/60 font-mono">
                   <Clock className="w-3 h-3 text-amber-600 shrink-0" />
                   <span>
                     Pauses for {step.amount} {step.unit} before executing subsequent steps.
@@ -526,11 +526,11 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                 <div className="space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[11px] font-medium text-crm-textSecondary mb-1">
+                      <label className="block text-caption font-medium text-crm-textSecondary mb-1">
                         Approved WhatsApp Template
                       </label>
                       {templates.length === 0 ? (
-                        <p className="text-[11px] text-red-600 italic">
+                        <p className="text-caption text-red-600 italic">
                           No approved templates found.
                         </p>
                       ) : (
@@ -564,11 +564,11 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                       )}
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-crm-textSecondary mb-1">
+                      <label className="block text-caption font-medium text-crm-textSecondary mb-1">
                         Connected WhatsApp Channel
                       </label>
                       {channels.length === 0 ? (
-                        <p className="text-[11px] text-red-600 italic">
+                        <p className="text-caption text-red-600 italic">
                           No connected channels found.
                         </p>
                       ) : (
@@ -597,16 +597,16 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                   {selectedTemplate && (
                     <div className="pt-2 border-t border-crm-border/60 space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-crm-textSecondary flex items-center gap-1.5">
+                        <span className="text-caption font-semibold uppercase tracking-wider text-crm-textSecondary flex items-center gap-1.5">
                           <span>Template Variable Mapping</span>
                           {placeholders.length > 0 && (
-                            <span className="font-mono text-[10px] bg-crm-subtle px-1.5 py-0.5 rounded border border-crm-border">
+                            <span className="font-mono text-caption bg-crm-subtle px-1.5 py-0.5 rounded border border-crm-border">
                               {placeholders.length}
                             </span>
                           )}
                         </span>
                         {placeholders.length === 0 && (
-                          <span className="text-[11px] text-crm-textMuted italic">
+                          <span className="text-caption text-crm-textMuted italic">
                             This template has no placeholders.
                           </span>
                         )}
@@ -652,11 +652,11 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                               >
                                 <div className="flex items-center justify-between gap-2 flex-wrap">
                                   <div className="flex items-center gap-1.5">
-                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-crm-accentSubtle text-crm-accent border border-crm-accentBorder">
+                                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-mono font-semibold bg-crm-accentSubtle text-crm-accent border border-crm-accentBorder">
                                       {"{{"}{placeholder}{"}}"}
                                     </span>
                                     {inlineError && (
-                                      <span className="text-[10px] text-amber-700 font-medium flex items-center gap-1">
+                                      <span className="text-caption text-amber-700 font-medium flex items-center gap-1">
                                         <AlertCircle className="w-3 h-3 text-amber-600" />
                                         {inlineError}
                                       </span>
@@ -665,7 +665,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
 
                                   {/* Placeholder Mapping Source Dropdown */}
                                   <div className="flex items-center gap-1.5">
-                                    <label className="text-[10px] font-medium text-crm-textSecondary whitespace-nowrap">
+                                    <label className="text-caption font-medium text-crm-textSecondary whitespace-nowrap">
                                       Source:
                                     </label>
                                     <select
@@ -743,7 +743,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                   {entry.source === "contact_attribute" && (
                                     <div>
-                                      <label className="block text-[10px] font-medium text-crm-textSecondary mb-0.5">
+                                      <label className="block text-caption font-medium text-crm-textSecondary mb-0.5">
                                         Attribute Key
                                       </label>
                                       <input
@@ -767,7 +767,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
 
                                   {entry.source === "fixed" && (
                                     <div className="sm:col-span-2">
-                                      <label className="block text-[10px] font-medium text-crm-textSecondary mb-0.5">
+                                      <label className="block text-caption font-medium text-crm-textSecondary mb-0.5">
                                         Fixed Value
                                       </label>
                                       <input
@@ -799,7 +799,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                                           : ""
                                       }
                                     >
-                                      <label className="block text-[10px] font-medium text-crm-textSecondary mb-0.5">
+                                      <label className="block text-caption font-medium text-crm-textSecondary mb-0.5">
                                         Optional Fallback <span className="text-crm-textMuted font-normal">(used if empty)</span>
                                       </label>
                                       <input
@@ -856,14 +856,14 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                           >
                             <div className="flex items-center justify-between gap-2 flex-wrap">
                               <div className="flex items-center gap-1.5">
-                                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-semibold bg-blue-50 text-blue-700 border border-blue-200">
                                   Button link
                                 </span>
-                                <span className="text-[11px] text-crm-textSecondary font-medium">
+                                <span className="text-caption text-crm-textSecondary font-medium">
                                   {dynamicButton.text} ({dynamicButton.base}{"{{1}}"})
                                 </span>
                                 {inlineBtnError && (
-                                  <span className="text-[10px] text-amber-700 font-medium flex items-center gap-1">
+                                  <span className="text-caption text-amber-700 font-medium flex items-center gap-1">
                                     <AlertCircle className="w-3 h-3 text-amber-600" />
                                     {inlineBtnError}
                                   </span>
@@ -871,7 +871,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                               </div>
 
                               <div className="flex items-center gap-1.5">
-                                <label className="text-[10px] font-medium text-crm-textSecondary whitespace-nowrap">
+                                <label className="text-caption font-medium text-crm-textSecondary whitespace-nowrap">
                                   Source:
                                 </label>
                                 <select
@@ -934,7 +934,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
 
                             {/* Fallback input */}
                             <div>
-                              <label className="block text-[10px] font-medium text-crm-textSecondary mb-0.5">
+                              <label className="block text-caption font-medium text-crm-textSecondary mb-0.5">
                                 Optional Fallback <span className="text-crm-textMuted font-normal">(used if empty or mismatched)</span>
                               </label>
                               <input
@@ -967,7 +967,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
               step.kind === "check_customer_replied_confirm" ||
               step.kind === "check_customer_replied_decline") && (
               <div className="space-y-3 pt-1">
-                <p className="text-[11px] text-crm-textSecondary italic">
+                <p className="text-caption text-crm-textSecondary italic">
                   Condition evaluation: branches diverge based on whether the condition check is met.
                 </p>
 
@@ -981,7 +981,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                   {/* If Yes Branch */}
                   <div className="border border-emerald-200 bg-emerald-50/30 rounded-lg p-2.5">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 mb-2 pb-1 border-b border-emerald-200/60">
-                      <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-[10px]">
+                      <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-caption">
                         ✓
                       </span>
                       <span>If yes (Condition met):</span>
@@ -1002,7 +1002,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                     />
 
                     {step.ifYes.length === 0 && (
-                      <p className="text-[11px] text-crm-textMuted italic py-1">
+                      <p className="text-caption text-crm-textMuted italic py-1">
                         Empty — run will exit cleanly if condition is met.
                       </p>
                     )}
@@ -1011,7 +1011,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                   {/* If No Branch */}
                   <div className="border border-rose-200 bg-rose-50/30 rounded-lg p-2.5">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-800 mb-2 pb-1 border-b border-rose-200/60">
-                      <span className="w-4 h-4 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center text-[10px]">
+                      <span className="w-4 h-4 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center text-caption">
                         ✕
                       </span>
                       <span>If no (Condition not met):</span>
@@ -1032,7 +1032,7 @@ const StepListEditor: React.FC<StepListEditorProps> = ({
                     />
 
                     {step.ifNo.length === 0 && (
-                      <p className="text-[11px] text-crm-textMuted italic py-1">
+                      <p className="text-caption text-crm-textMuted italic py-1">
                         Empty — run will exit cleanly if condition is not met.
                       </p>
                     )}
@@ -1329,7 +1329,7 @@ export const JourneysPage: React.FC = () => {
         <div className="bg-crm-surface border border-crm-border rounded-lg shadow-sm overflow-hidden">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-crm-border bg-crm-elevated/40 text-[11px] font-mono uppercase text-crm-textSecondary">
+              <tr className="border-b border-crm-border bg-crm-elevated/40 text-caption font-mono uppercase text-crm-textSecondary">
                 <th className="py-2.5 px-4 font-medium">Journey Name</th>
                 <th className="py-2.5 px-4 font-medium">Trigger Event</th>
                 <th className="py-2.5 px-4 font-medium">Status</th>
@@ -1353,7 +1353,7 @@ export const JourneysPage: React.FC = () => {
                         <span>{journey.name}</span>
                         {journeyNeedsVariableMapping(journey, templates) && (
                           <span
-                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-800 border border-amber-300"
+                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-caption font-medium bg-amber-50 text-amber-800 border border-amber-300"
                             title="This journey has template placeholders without variable mappings"
                           >
                             <AlertCircle className="w-3 h-3 text-amber-600 shrink-0" />
@@ -1363,27 +1363,27 @@ export const JourneysPage: React.FC = () => {
                       </div>
                     </td>
                     <td className="py-3 px-4 text-crm-textSecondary">
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] bg-crm-subtle px-2 py-0.5 rounded border border-crm-border">
+                      <span className="inline-flex items-center gap-1 font-mono text-caption bg-crm-subtle px-2 py-0.5 rounded border border-crm-border">
                         {triggerLabel}
                       </span>
                     </td>
                     <td className="py-3 px-4">
                       {journey.status === "active" ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-caption font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                           Active
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-caption font-semibold bg-amber-50 text-amber-700 border border-amber-200">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                           Paused
                         </span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-crm-textSecondary font-mono text-[11px]">
+                    <td className="py-3 px-4 text-crm-textSecondary font-mono text-caption">
                       {stepCount} {stepCount === 1 ? "step" : "steps"}
                     </td>
-                    <td className="py-3 px-4 text-crm-textSecondary text-[11px]">
+                    <td className="py-3 px-4 text-crm-textSecondary text-caption">
                       {formatDate(journey.createdAt)}
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -1500,7 +1500,7 @@ export const JourneysPage: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                <p className="text-[11px] text-crm-textSecondary mt-1">
+                <p className="text-caption text-crm-textSecondary mt-1">
                   Each workspace can run one active journey per trigger type.
                 </p>
               </div>
@@ -1512,7 +1512,7 @@ export const JourneysPage: React.FC = () => {
                     <Sparkles className="w-3.5 h-3.5 text-crm-accent" />
                     Journey Steps & Logic Flow
                   </label>
-                  <span className="text-[11px] text-crm-textSecondary">
+                  <span className="text-caption text-crm-textSecondary">
                     Executes top-to-bottom
                   </span>
                 </div>
@@ -1574,7 +1574,7 @@ export const JourneysPage: React.FC = () => {
                   Are you sure you want to pause journey{" "}
                   <strong className="text-crm-text">&quot;{confirmJourneyAction.journey.name}&quot;</strong>?
                 </p>
-                <p className="text-[11px] text-crm-textMuted">
+                <p className="text-caption text-crm-textMuted">
                   Automated follow-ups and recovery messages will be suspended for new and in-flight store events until reactivated.
                 </p>
               </div>
@@ -1584,7 +1584,7 @@ export const JourneysPage: React.FC = () => {
                   Activate automated journey{" "}
                   <strong className="text-crm-text">&quot;{confirmJourneyAction.journey.name}&quot;</strong>?
                 </p>
-                <p className="text-[11px] text-crm-textMuted">
+                <p className="text-caption text-crm-textMuted">
                   Incoming store events matching this trigger will immediately begin entering this automated sequence.
                 </p>
               </div>

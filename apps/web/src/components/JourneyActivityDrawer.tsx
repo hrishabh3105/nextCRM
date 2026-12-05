@@ -246,7 +246,7 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
           {/* Section: 7-Day Summary Chips */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-crm-textSecondary">
+              <span className="text-caption font-semibold uppercase tracking-wider text-crm-textSecondary">
                 Last 7 Days Activity
               </span>
               {statsLoading && <Loader2 className="w-3.5 h-3.5 text-crm-accent animate-spin" />}
@@ -261,7 +261,7 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 {/* Runs Started */}
                 <div className="p-2.5 bg-white border border-crm-border rounded-lg shadow-sm">
-                  <div className="text-[10px] font-medium text-crm-textSecondary uppercase">
+                  <div className="text-caption font-medium text-crm-textSecondary uppercase">
                     Runs Started
                   </div>
                   <div className="text-lg font-mono font-bold text-crm-text mt-0.5">
@@ -271,7 +271,7 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
 
                 {/* Messages Sent */}
                 <div className="p-2.5 bg-emerald-50/50 border border-emerald-200 rounded-lg shadow-sm">
-                  <div className="text-[10px] font-medium text-emerald-800 uppercase flex items-center gap-1">
+                  <div className="text-caption font-medium text-emerald-800 uppercase flex items-center gap-1">
                     <Send className="w-2.5 h-2.5 text-emerald-600" />
                     <span>Sent</span>
                   </div>
@@ -282,7 +282,7 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
 
                 {/* Skipped */}
                 <div className="p-2.5 bg-amber-50/50 border border-amber-200 rounded-lg shadow-sm">
-                  <div className="text-[10px] font-medium text-amber-800 uppercase flex items-center gap-1">
+                  <div className="text-caption font-medium text-amber-800 uppercase flex items-center gap-1">
                     <Ban className="w-2.5 h-2.5 text-amber-600" />
                     <span>Skipped</span>
                   </div>
@@ -293,7 +293,7 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
 
                 {/* Exited as Cart Converted */}
                 <div className="p-2.5 bg-purple-50/50 border border-purple-200 rounded-lg shadow-sm">
-                  <div className="text-[10px] font-medium text-purple-800 uppercase flex items-center gap-1">
+                  <div className="text-caption font-medium text-purple-800 uppercase flex items-center gap-1">
                     <CheckCircle2 className="w-2.5 h-2.5 text-purple-600" />
                     <span>Converted</span>
                   </div>
@@ -304,7 +304,7 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
 
                 {/* Failed */}
                 <div className="p-2.5 bg-red-50/50 border border-red-200 rounded-lg shadow-sm">
-                  <div className="text-[10px] font-medium text-red-800 uppercase flex items-center gap-1">
+                  <div className="text-caption font-medium text-red-800 uppercase flex items-center gap-1">
                     <AlertTriangle className="w-2.5 h-2.5 text-red-600" />
                     <span>Failed</span>
                   </div>
@@ -318,13 +318,13 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
             {/* Skipped Breakdown Pills if any */}
             {stats?.skippedByReason && Object.keys(stats.skippedByReason).length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[10px] text-crm-textSecondary uppercase font-medium">
+                <span className="text-caption text-crm-textSecondary uppercase font-medium">
                   Skip reasons:
                 </span>
                 {Object.entries(stats.skippedByReason).map(([reason, count]) => (
                   <span
                     key={reason}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-white border border-amber-300 text-amber-800"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-caption font-mono bg-white border border-amber-300 text-amber-800"
                   >
                     <span>{formatReasonCode(reason)}</span>
                     <span className="font-bold text-amber-950">({count})</span>
@@ -337,7 +337,7 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
           {/* Section: Runs Table */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-crm-textSecondary">
+              <span className="text-caption font-semibold uppercase tracking-wider text-crm-textSecondary">
                 Execution Runs
               </span>
               <span className="text-xs font-mono text-crm-textSecondary">
@@ -369,7 +369,7 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
                 <h4 className="text-xs font-semibold text-crm-text">
                   No runs recorded yet
                 </h4>
-                <p className="text-[11px] text-crm-textSecondary mt-0.5">
+                <p className="text-caption text-crm-textSecondary mt-0.5">
                   When matching store events occur, automated runs will appear here.
                 </p>
               </div>
@@ -410,18 +410,18 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
                               {run.contactName || run.contactPhone || "Anonymous Contact"}
                             </span>
                             {run.contactPhone && run.contactName && (
-                              <span className="text-[11px] font-mono text-crm-textMuted">
+                              <span className="text-caption font-mono text-crm-textMuted">
                                 ({run.contactPhone})
                               </span>
                             )}
                             <span
-                              className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${statusBadgeClass}`}
+                              className={`inline-flex items-center px-2 py-0.5 rounded text-caption font-mono font-semibold border ${statusBadgeClass}`}
                             >
                               {run.status.toUpperCase()}
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-3 text-[11px] text-crm-textSecondary flex-wrap">
+                          <div className="flex items-center gap-3 text-caption text-crm-textSecondary flex-wrap">
                             <span className="flex items-center gap-1 font-mono">
                               <Clock className="w-3 h-3 text-crm-textMuted" />
                               {formatDateTime(run.createdAt)}
@@ -436,7 +436,7 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className="text-[11px] font-mono text-crm-textMuted hidden sm:inline">
+                          <span className="text-caption font-mono text-crm-textMuted hidden sm:inline">
                             {isExpanded ? "Hide steps" : "View steps"}
                           </span>
                           {isExpanded ? (
@@ -466,7 +466,7 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
                             </div>
                           ) : (
                             <div className="space-y-2 pt-1">
-                              <div className="text-[10px] font-semibold uppercase tracking-wider text-crm-textSecondary mb-1">
+                              <div className="text-caption font-semibold uppercase tracking-wider text-crm-textSecondary mb-1">
                                 Step Execution Trail ({logs.length})
                               </div>
                               <div className="divide-y divide-crm-border/60 border border-crm-border/60 rounded-lg bg-white overflow-hidden">
@@ -490,29 +490,29 @@ export const JourneyActivityDrawer: React.FC<JourneyActivityDrawerProps> = ({
                                     >
                                       <div className="space-y-1 min-w-0 flex-1">
                                         <div className="flex items-center gap-2 flex-wrap">
-                                          <span className="font-mono text-[11px] font-semibold text-crm-text">
+                                          <span className="font-mono text-caption font-semibold text-crm-text">
                                             Step {log.stepIndex + 1} ({log.stepType})
                                           </span>
                                           <span
-                                            className={`inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-mono border ${outcomeClass}`}
+                                            className={`inline-flex items-center px-1.5 py-0.2 rounded text-caption font-mono border ${outcomeClass}`}
                                           >
                                             {log.outcome}
                                           </span>
                                           {log.reasonCode && (
-                                            <span className="text-[11px] font-medium text-crm-text">
+                                            <span className="text-caption font-medium text-crm-text">
                                               {formatReasonCode(log.reasonCode)}
                                             </span>
                                           )}
                                         </div>
 
                                         {log.detail && (
-                                          <p className="text-[11px] font-mono text-crm-textSecondary bg-crm-bg p-1.5 rounded border border-crm-border/40 break-words">
+                                          <p className="text-caption font-mono text-crm-textSecondary bg-crm-bg p-1.5 rounded border border-crm-border/40 break-words">
                                             {log.detail}
                                           </p>
                                         )}
                                       </div>
 
-                                      <div className="flex sm:flex-col sm:items-end gap-1 text-[10px] font-mono text-crm-textMuted shrink-0">
+                                      <div className="flex sm:flex-col sm:items-end gap-1 text-caption font-mono text-crm-textMuted shrink-0">
                                         <span>{formatDateTime(log.createdAt)}</span>
                                         {log.messageStatus && (
                                           <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-crm-subtle text-crm-text border border-crm-border">

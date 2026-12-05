@@ -8,7 +8,7 @@
   }
 
   body {
-    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
     background-color: #FAFAF9;
     color: #1C1C1E;
     letter-spacing: -0.011em;
@@ -28,5 +28,71 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: #D4D4D0;
+  }
+}
+
+/* Subtle CSS-only dot grid & chat bubble tails for login brand panel */
+.crm-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.crm-bubble-out::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -6px;
+  width: 8px;
+  height: 10px;
+  background-color: #DCFCE7;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.crm-bubble-in::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 8px;
+  height: 10px;
+  background-color: #FFFFFF;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+@keyframes crmFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.crm-animate-fade-up {
+  animation: crmFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.crm-animate-bubble-1 {
+  animation: crmFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.crm-animate-bubble-2 {
+  animation: crmFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+}
+
+.crm-animate-bubble-3 {
+  animation: crmFadeUp 380ms cubic-bezier(0.22, 1, 0.36, 1) 660ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crm-animate-fade-up,
+  .crm-animate-bubble-1,
+  .crm-animate-bubble-2,
+  .crm-animate-bubble-3 {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

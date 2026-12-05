@@ -703,14 +703,14 @@ export const CampaignsPage: React.FC = () => {
     return (
       <div className="flex items-center gap-1.5 flex-wrap">
         {s === "completed" && (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
             <CheckCircle2 className="w-3 h-3 text-crm-success" />
             <span>Completed</span>
           </span>
         )}
 
         {s === "sending" && (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-amber-50 text-amber-700 border border-amber-200">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-amber-50 text-amber-700 border border-amber-200">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
@@ -720,28 +720,28 @@ export const CampaignsPage: React.FC = () => {
         )}
 
         {s === "queued" && (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200">
             <Clock className="w-3 h-3 text-blue-600 animate-spin" />
             <span>Queued</span>
           </span>
         )}
 
         {s === "cancelled" && (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-red-50 text-red-700 border border-red-200">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-red-50 text-red-700 border border-red-200">
             <XCircle className="w-3 h-3 text-red-600" />
             <span>Cancelled</span>
           </span>
         )}
 
         {s !== "completed" && s !== "sending" && s !== "queued" && s !== "cancelled" && (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
             <FileText className="w-3 h-3 text-crm-textMuted" />
             <span>Draft</span>
           </span>
         )}
 
         {isArchived && (
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-crm-elevated text-crm-textMuted border border-crm-border">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-caption font-mono font-medium bg-crm-elevated text-crm-textMuted border border-crm-border">
             <Archive className="w-3 h-3" />
             <span>Archived</span>
           </span>
@@ -759,7 +759,7 @@ export const CampaignsPage: React.FC = () => {
             <h1 className="text-xl font-heading font-semibold text-crm-text tracking-tight">
               Campaigns
             </h1>
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
+            <span className="px-2 py-0.5 rounded text-caption font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
               {campaigns.length} {campaigns.length === 1 ? "campaign" : "campaigns"}
             </span>
           </div>
@@ -823,7 +823,7 @@ export const CampaignsPage: React.FC = () => {
                 <button
                   key={st}
                   onClick={() => setSelectedStatusFilter(st)}
-                  className={`px-2.5 py-1 rounded text-[11px] font-mono capitalize transition-colors ${
+                  className={`px-2.5 py-1 rounded text-caption font-mono capitalize transition-colors ${
                     selectedStatusFilter === st
                       ? "bg-crm-accent text-white font-medium shadow-sm"
                       : "text-crm-textSecondary hover:text-crm-text hover:bg-crm-elevated"
@@ -908,7 +908,7 @@ export const CampaignsPage: React.FC = () => {
                         {renderStatusBadge(campaign.status, campaign.archived)}
                       </div>
 
-                      <div className="flex items-center gap-4 text-[11px] font-mono text-crm-textSecondary flex-wrap">
+                      <div className="flex items-center gap-4 text-caption font-mono text-crm-textSecondary flex-wrap">
                         <span className="flex items-center gap-1">
                           <FileText className="w-3 h-3 text-crm-accent" />
                           <span>Template: </span>
@@ -1073,7 +1073,7 @@ export const CampaignsPage: React.FC = () => {
                   <div className="p-3 bg-crm-elevated/40 border border-crm-border/70 rounded-lg">
                     {hasRecipients ? (
                       <div className="space-y-1.5">
-                        <div className="flex items-center justify-between text-[11px] font-mono">
+                        <div className="flex items-center justify-between text-caption font-mono">
                           <span className="text-crm-textSecondary">
                             <strong className="text-crm-text">{campaign.sentCount}</strong> sent,{" "}
                             <strong
@@ -1113,7 +1113,7 @@ export const CampaignsPage: React.FC = () => {
                         </div>
                       </div>
                     ) : (
-                      <div className="text-[11px] font-mono text-crm-textMuted flex items-center justify-between">
+                      <div className="text-caption font-mono text-crm-textMuted flex items-center justify-between">
                         <span>Progress: —</span>
                         <span>
                           {statusLower === "draft"
@@ -1131,7 +1131,7 @@ export const CampaignsPage: React.FC = () => {
                         <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
                         <div>
                           <span className="font-semibold text-red-800">Error: </span>
-                          <span className="font-mono text-[11px]">{inlineError}</span>
+                          <span className="font-mono text-caption">{inlineError}</span>
                         </div>
                       </div>
                       <button
@@ -1214,7 +1214,7 @@ export const CampaignsPage: React.FC = () => {
             <form onSubmit={handleCreateSubmit} className="mt-4 space-y-4">
               {/* Campaign Name */}
               <div>
-                <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
                   Campaign Name <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -1229,7 +1229,7 @@ export const CampaignsPage: React.FC = () => {
 
               {/* Template Selector (Approved Only) */}
               <div>
-                <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
                   Approved Template <span className="text-red-500">*</span>
                 </label>
                 <select
@@ -1251,14 +1251,14 @@ export const CampaignsPage: React.FC = () => {
                     </>
                   )}
                 </select>
-                <p className="mt-1 text-[10px] text-crm-textMuted">
+                <p className="mt-1 text-caption text-crm-textMuted">
                   Only Meta-approved templates are listed here.
                 </p>
               </div>
 
               {/* Channel Selector (Connected Only) */}
               <div>
-                <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
                   WhatsApp Channel <span className="text-red-500">*</span>
                 </label>
                 <select
@@ -1284,7 +1284,7 @@ export const CampaignsPage: React.FC = () => {
 
               {/* Audience Segmentation Section */}
               <div className="space-y-2 pt-2 border-t border-crm-border">
-                <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider">
+                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider">
                   Audience Targeting <span className="text-red-500">*</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1351,7 +1351,7 @@ export const CampaignsPage: React.FC = () => {
                         <Users className="w-3.5 h-3.5 text-crm-accent" />
                         <span>Select Recipients:</span>
                       </span>
-                      <span className="font-mono text-[11px] text-crm-textSecondary">
+                      <span className="font-mono text-caption text-crm-textSecondary">
                         {selectedContactIds.length} {selectedContactIds.length === 1 ? "contact" : "contacts"} selected
                       </span>
                     </div>
@@ -1400,7 +1400,7 @@ export const CampaignsPage: React.FC = () => {
                                 <span className="truncate font-medium text-crm-text">
                                   {c.name || "Unnamed contact"}
                                 </span>
-                                <span className="font-mono text-crm-textSecondary text-[11px]">
+                                <span className="font-mono text-crm-textSecondary text-caption">
                                   {c.phone}
                                 </span>
                               </div>
@@ -1420,7 +1420,7 @@ export const CampaignsPage: React.FC = () => {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <div>
-                        <label className="block text-[10px] font-mono text-crm-textSecondary uppercase tracking-wider mb-1">
+                        <label className="block text-caption font-mono text-crm-textSecondary uppercase tracking-wider mb-1">
                           Attribute Key
                         </label>
                         <select
@@ -1438,7 +1438,7 @@ export const CampaignsPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[10px] font-mono text-crm-textSecondary uppercase tracking-wider mb-1">
+                        <label className="block text-caption font-mono text-crm-textSecondary uppercase tracking-wider mb-1">
                           Matching Value (Equals)
                         </label>
                         <input
@@ -1451,7 +1451,7 @@ export const CampaignsPage: React.FC = () => {
                       </div>
                     </div>
                     {attributeKeys.length === 0 && (
-                      <p className="text-[10px] text-crm-textMuted">
+                      <p className="text-caption text-crm-textMuted">
                         No contact attribute keys found in this workspace yet. You can add attributes to contacts on the Contacts page.
                       </p>
                     )}
@@ -1463,10 +1463,10 @@ export const CampaignsPage: React.FC = () => {
               {selectedTemplate && selectedTemplatePlaceholders.length > 0 && (
                 <div className="space-y-2.5 pt-2 border-t border-crm-border">
                   <div className="flex items-center justify-between">
-                    <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider">
+                    <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider">
                       Template Variable Mapping <span className="text-red-500">*</span>
                     </label>
-                    <span className="text-[11px] font-mono text-crm-textMuted">
+                    <span className="text-caption font-mono text-crm-textMuted">
                       {selectedTemplatePlaceholders.length}{" "}
                       {selectedTemplatePlaceholders.length === 1 ? "variable" : "variables"}
                     </span>
@@ -1485,7 +1485,7 @@ export const CampaignsPage: React.FC = () => {
                           className="p-2.5 bg-crm-elevated/40 border border-crm-border rounded-lg space-y-2"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-crm-accentSubtle text-crm-accent border border-crm-accentBorder">
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-mono font-semibold bg-crm-accentSubtle text-crm-accent border border-crm-accentBorder">
                               {"{{"}{placeholder}{"}}"}
                             </span>
 
@@ -1502,7 +1502,7 @@ export const CampaignsPage: React.FC = () => {
                                     },
                                   }))
                                 }
-                                className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
+                                className={`px-2 py-0.5 rounded text-caption font-medium transition-colors ${
                                   mapping.source === "contact_field"
                                     ? "bg-crm-accent text-white shadow-xs"
                                     : "text-crm-textSecondary hover:text-crm-text"
@@ -1521,7 +1521,7 @@ export const CampaignsPage: React.FC = () => {
                                     },
                                   }))
                                 }
-                                className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
+                                className={`px-2 py-0.5 rounded text-caption font-medium transition-colors ${
                                   mapping.source === "fixed"
                                     ? "bg-crm-accent text-white shadow-xs"
                                     : "text-crm-textSecondary hover:text-crm-text"
@@ -1622,7 +1622,7 @@ export const CampaignsPage: React.FC = () => {
                 Are you sure you want to permanently delete the draft campaign{" "}
                 <strong className="text-crm-text">&quot;{campaignToDelete.name}&quot;</strong>?
               </p>
-              <p className="text-[11px] text-crm-textMuted">
+              <p className="text-caption text-crm-textMuted">
                 This action cannot be undone. Only draft campaigns with zero recipients can be deleted.
               </p>
             </div>
@@ -1652,7 +1652,7 @@ export const CampaignsPage: React.FC = () => {
                 Are you sure you want to cancel the in-progress campaign{" "}
                 <strong className="text-crm-text">&quot;{campaignToCancel.name}&quot;</strong>?
               </p>
-              <p className="text-[11px] text-crm-textMuted">
+              <p className="text-caption text-crm-textMuted">
                 This will immediately stop any further outbound messages. Messages already sent cannot be recalled, and remaining recipients will be skipped.
               </p>
             </div>

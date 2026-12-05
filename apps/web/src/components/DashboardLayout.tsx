@@ -60,7 +60,7 @@ export const DashboardLayout: React.FC = () => {
               </div>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-crm-success animate-pulse" />
-                <span className="text-[10px] font-mono text-crm-textSecondary uppercase tracking-wider">
+                <span className="text-caption font-mono text-crm-textSecondary uppercase tracking-wider">
                   {workspace?.role || "Active"}
                 </span>
               </div>
@@ -70,7 +70,7 @@ export const DashboardLayout: React.FC = () => {
 
         {/* Navigation Items */}
         <nav className="flex-1 px-2.5 py-3 space-y-1 overflow-y-auto">
-          <div className="px-2 pb-2 text-[10px] font-mono uppercase tracking-wider text-crm-textSecondary">
+          <div className="px-2 pb-2 text-caption font-mono uppercase tracking-wider text-crm-textSecondary">
             Navigation
           </div>
           {NAV_ITEMS.map((item) => {
@@ -99,7 +99,7 @@ export const DashboardLayout: React.FC = () => {
                 <span className="truncate">{item.name}</span>
                 {item.soon && (
                   <span
-                    className={`ml-auto text-[9px] font-mono px-1 py-0.5 rounded border ${
+                    className={`ml-auto text-caption font-mono px-1 py-0.5 rounded border ${
                       isActive
                         ? "border-white/20 text-white/80 bg-white/10"
                         : "border-crm-border text-crm-textMuted"
@@ -117,11 +117,11 @@ export const DashboardLayout: React.FC = () => {
         <div className="p-3 border-t border-crm-border bg-crm-surface flex flex-col gap-2">
           <div className="flex items-center justify-between px-1">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-6 h-6 rounded-full bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-[10px] font-mono text-crm-accent">
+              <div className="w-6 h-6 rounded-full bg-crm-accentSubtle border border-crm-accentBorder flex items-center justify-center text-caption font-mono text-crm-accent">
                 <ShieldCheck className="w-3.5 h-3.5 text-crm-accent" />
               </div>
               <div className="min-w-0">
-                <div className="text-[11px] font-medium text-crm-text truncate max-w-[120px]">
+                <div className="text-caption font-medium text-crm-text truncate max-w-[120px]">
                   {user?.email || "Authenticated"}
                 </div>
                 {workspace?.role && (
@@ -154,7 +154,7 @@ export const DashboardLayout: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded border border-crm-border bg-crm-elevated text-[11px] font-mono text-crm-textSecondary">
+            <div className="flex items-center gap-1.5 px-2 py-0.5 rounded border border-crm-border bg-crm-elevated text-caption font-mono text-crm-textSecondary">
               <span className="w-1.5 h-1.5 rounded-full bg-crm-success" />
               <span>v1.0-alpha</span>
             </div>

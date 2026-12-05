@@ -557,7 +557,7 @@ export const TemplatesPage: React.FC = () => {
 
     if (s === "approved") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
           <CheckCircle2 className="w-3 h-3 text-crm-success" />
           <span>Approved</span>
         </span>
@@ -566,7 +566,7 @@ export const TemplatesPage: React.FC = () => {
 
     if (s === "submitted") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-amber-50 text-amber-700 border border-amber-200">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-amber-50 text-amber-700 border border-amber-200">
           <Clock className="w-3 h-3 text-amber-600" />
           <span>Submitted</span>
         </span>
@@ -575,7 +575,7 @@ export const TemplatesPage: React.FC = () => {
 
     if (s === "rejected") {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-red-50 text-red-700 border border-red-200">
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-red-50 text-red-700 border border-red-200">
           <XCircle className="w-3 h-3 text-red-600" />
           <span>Rejected</span>
         </span>
@@ -584,7 +584,7 @@ export const TemplatesPage: React.FC = () => {
 
     // Default: draft
     return (
-      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
         <FileText className="w-3 h-3 text-crm-textMuted" />
         <span>Draft</span>
       </span>
@@ -600,7 +600,7 @@ export const TemplatesPage: React.FC = () => {
             <h1 className="text-xl font-heading font-semibold text-crm-text tracking-tight">
               Templates
             </h1>
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
+            <span className="px-2 py-0.5 rounded text-caption font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
               {templates.length} {templates.length === 1 ? "template" : "templates"}
             </span>
           </div>
@@ -663,7 +663,7 @@ export const TemplatesPage: React.FC = () => {
               <button
                 key={st}
                 onClick={() => setSelectedStatusFilter(st)}
-                className={`px-2.5 py-1 rounded text-[11px] font-mono capitalize transition-colors ${
+                className={`px-2.5 py-1 rounded text-caption font-mono capitalize transition-colors ${
                   selectedStatusFilter === st
                     ? "bg-crm-accent text-white font-medium shadow-sm"
                     : "text-crm-textSecondary hover:text-crm-text hover:bg-crm-elevated"
@@ -729,21 +729,21 @@ export const TemplatesPage: React.FC = () => {
                           {template.providerName}
                         </span>
                         {renderStatusBadge(template.status)}
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border uppercase">
+                        <span className="px-2 py-0.5 rounded text-caption font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border uppercase">
                           {template.category}
                         </span>
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-crm-textMuted bg-crm-elevated border border-crm-border">
+                        <span className="px-1.5 py-0.5 rounded text-caption font-mono text-crm-textMuted bg-crm-elevated border border-crm-border">
                           {template.language}
                         </span>
                         {template.previousCategory && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-caption font-mono font-medium bg-amber-50 text-amber-800 border border-amber-200">
                             <AlertTriangle className="w-3 h-3 text-amber-600 flex-shrink-0" />
                             <span>Recategorized by Meta</span>
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center gap-4 text-[11px] font-mono text-crm-textSecondary flex-wrap">
+                      <div className="flex items-center gap-4 text-caption font-mono text-crm-textSecondary flex-wrap">
                         <span className="flex items-center gap-1">
                           <Radio className="w-3 h-3 text-crm-accent" />
                           <span>Channel: </span>
@@ -809,17 +809,17 @@ export const TemplatesPage: React.FC = () => {
 
                   {/* Rich Template Content Preview */}
                   <div className="p-3 bg-crm-elevated/40 border border-crm-border/70 rounded-lg space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-crm-textSecondary uppercase tracking-wider">
+                    <div className="flex items-center justify-between text-caption font-mono text-crm-textSecondary uppercase tracking-wider">
                       <span>Message Preview</span>
                       {buttonList.length > 0 && (
-                        <span className="text-[10px] text-crm-textMuted font-mono">
+                        <span className="text-caption text-crm-textMuted font-mono">
                           {buttonList.length} {buttonList.length === 1 ? "button" : "buttons"}
                         </span>
                       )}
                     </div>
 
                     {template.headerType === "IMAGE" ? (
-                      <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono text-purple-700 bg-purple-50 border border-purple-200">
+                      <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-caption font-mono text-purple-700 bg-purple-50 border border-purple-200">
                         <ImageIcon className="w-2.5 h-2.5" />
                         <span>IMAGE HEADER</span>
                       </div>
@@ -834,7 +834,7 @@ export const TemplatesPage: React.FC = () => {
                     </p>
 
                     {template.footerText && (
-                      <div className="text-[10px] text-crm-textMuted pt-1 border-t border-crm-border/40">
+                      <div className="text-caption text-crm-textMuted pt-1 border-t border-crm-border/40">
                         {template.footerText}
                       </div>
                     )}
@@ -844,7 +844,7 @@ export const TemplatesPage: React.FC = () => {
                         {buttonList.map((b, i) => (
                           <span
                             key={i}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-white border border-crm-border text-crm-text font-medium shadow-2xs"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-caption font-mono bg-white border border-crm-border text-crm-text font-medium shadow-2xs"
                           >
                             {b.type === "QUICK_REPLY" && <CornerDownLeft className="w-2.5 h-2.5 text-[#00A884]" />}
                             {b.type === "URL" && <ExternalLink className="w-2.5 h-2.5 text-[#00A884]" />}
@@ -888,7 +888,7 @@ export const TemplatesPage: React.FC = () => {
                         <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
                         <div>
                           <span className="font-semibold text-red-800">Meta Error: </span>
-                          <span className="font-mono text-[11px]">{inlineError}</span>
+                          <span className="font-mono text-caption">{inlineError}</span>
                         </div>
                       </div>
                       <button
@@ -909,7 +909,7 @@ export const TemplatesPage: React.FC = () => {
                   {/* Draft-only Actions Row (Deliberately separated from primary 'Submit to Meta' button) */}
                   {statusLower === "draft" && (
                     <div className="flex items-center justify-between pt-2 border-t border-crm-border/60">
-                      <span className="text-[11px] text-crm-textMuted font-mono">
+                      <span className="text-caption text-crm-textMuted font-mono">
                         Unsubmitted draft
                       </span>
                       <button
@@ -981,7 +981,7 @@ export const TemplatesPage: React.FC = () => {
               <form onSubmit={handleCreateSubmit} className="lg:col-span-7 space-y-3.5">
                 {/* Channel Selector */}
                 <div>
-                  <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                  <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
                     Channel <span className="text-red-500">*</span>
                   </label>
                   <select
@@ -1007,7 +1007,7 @@ export const TemplatesPage: React.FC = () => {
 
                 {/* Template Name */}
                 <div>
-                  <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                  <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
                     Template Name <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -1018,7 +1018,7 @@ export const TemplatesPage: React.FC = () => {
                     onChange={(e) => setName(e.target.value)}
                     className="w-full px-3 py-2 bg-white border border-crm-border rounded-md text-xs text-crm-text placeholder-crm-textMuted font-mono focus:outline-none focus:border-crm-accent focus:ring-1 focus:ring-crm-accent transition-colors"
                   />
-                  <p className="mt-1 text-[11px] text-crm-textMuted flex items-center gap-1">
+                  <p className="mt-1 text-caption text-crm-textMuted flex items-center gap-1">
                     <HelpCircle className="w-3 h-3 text-crm-textSecondary" />
                     <span>lowercase letters, numbers, underscores only</span>
                   </p>
@@ -1027,7 +1027,7 @@ export const TemplatesPage: React.FC = () => {
                 {/* Grid: Language & Category */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                    <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
                       Language <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -1041,7 +1041,7 @@ export const TemplatesPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                    <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
                       Category <span className="text-red-500">*</span>
                     </label>
                     <select
@@ -1061,7 +1061,7 @@ export const TemplatesPage: React.FC = () => {
                 {/* Header (Text vs Image Toggle) */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider">
+                    <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider">
                       Header <span className="text-crm-textMuted font-normal lowercase">(optional)</span>
                     </label>
                     <div className="inline-flex p-0.5 bg-crm-elevated rounded-md border border-crm-border">
@@ -1071,7 +1071,7 @@ export const TemplatesPage: React.FC = () => {
                           setHeaderType("TEXT");
                           setHeaderUploadError(null);
                         }}
-                        className={`px-2.5 py-0.5 text-[11px] font-medium rounded transition-colors flex items-center gap-1 ${
+                        className={`px-2.5 py-0.5 text-caption font-medium rounded transition-colors flex items-center gap-1 ${
                           headerType === "TEXT"
                             ? "bg-white text-crm-text shadow-2xs font-semibold"
                             : "text-crm-textMuted hover:text-crm-text"
@@ -1086,7 +1086,7 @@ export const TemplatesPage: React.FC = () => {
                           setHeaderType("IMAGE");
                           setHeaderText("");
                         }}
-                        className={`px-2.5 py-0.5 text-[11px] font-medium rounded transition-colors flex items-center gap-1 ${
+                        className={`px-2.5 py-0.5 text-caption font-medium rounded transition-colors flex items-center gap-1 ${
                           headerType === "IMAGE"
                             ? "bg-white text-crm-text shadow-2xs font-semibold"
                             : "text-crm-textMuted hover:text-crm-text"
@@ -1101,8 +1101,8 @@ export const TemplatesPage: React.FC = () => {
                   {headerType === "TEXT" ? (
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] text-crm-textMuted">Title appearing in bold at top of message</span>
-                        <span className={`text-[10px] font-mono ${headerText.length > 60 ? "text-red-500 font-bold" : "text-crm-textMuted"}`}>
+                        <span className="text-caption text-crm-textMuted">Title appearing in bold at top of message</span>
+                        <span className={`text-caption font-mono ${headerText.length > 60 ? "text-red-500 font-bold" : "text-crm-textMuted"}`}>
                           {headerText.length}/60
                         </span>
                       </div>
@@ -1114,18 +1114,18 @@ export const TemplatesPage: React.FC = () => {
                         onChange={(e) => setHeaderText(e.target.value)}
                         className="w-full px-3 py-2 bg-white border border-crm-border rounded-md text-xs text-crm-text placeholder-crm-textMuted font-mono focus:outline-none focus:border-crm-accent focus:ring-1 focus:ring-crm-accent transition-colors"
                       />
-                      <p className="mt-1 text-[10px] text-crm-textMuted">
+                      <p className="mt-1 text-caption text-crm-textMuted">
                         Text-only header. Variables are not permitted in header text in this version.
                       </p>
                     </div>
                   ) : (
                     <div className="p-3 bg-crm-elevated/40 border border-crm-border rounded-lg space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider">
+                        <span className="text-caption font-medium text-crm-textSecondary uppercase tracking-wider">
                           Header Image (JPEG / PNG, max 5MB)
                         </span>
                         {headerMediaHandle && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                          <span className="inline-flex items-center gap-1 text-caption font-mono text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>Uploaded to Meta</span>
                           </span>
@@ -1168,13 +1168,13 @@ export const TemplatesPage: React.FC = () => {
                       </div>
 
                       {headerUploadError && (
-                        <p className="text-[11px] text-red-600 flex items-center gap-1">
+                        <p className="text-caption text-red-600 flex items-center gap-1">
                           <AlertCircle className="w-3 h-3 flex-shrink-0" />
                           <span>{headerUploadError}</span>
                         </p>
                       )}
 
-                      <p className="text-[10px] text-crm-textMuted">
+                      <p className="text-caption text-crm-textMuted">
                         Images are uploaded directly to Meta via Resumable Upload API. Media handles expire after ~24 hours.
                       </p>
                     </div>
@@ -1184,10 +1184,10 @@ export const TemplatesPage: React.FC = () => {
                 {/* Template Body */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider">
+                    <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider">
                       Template Body <span className="text-red-500">*</span>
                     </label>
-                    <span className={`text-[10px] font-mono ${body.length > 1024 ? "text-red-500 font-bold" : "text-crm-textMuted"}`}>
+                    <span className={`text-caption font-mono ${body.length > 1024 ? "text-red-500 font-bold" : "text-crm-textMuted"}`}>
                       {body.length}/1024
                     </span>
                   </div>
@@ -1200,7 +1200,7 @@ export const TemplatesPage: React.FC = () => {
                     onChange={(e) => setBody(e.target.value)}
                     className="w-full px-3 py-2 bg-white border border-crm-border rounded-md text-xs text-crm-text placeholder-crm-textMuted font-sans focus:outline-none focus:border-crm-accent focus:ring-1 focus:ring-crm-accent transition-colors leading-relaxed"
                   />
-                  <p className="mt-1 text-[10px] text-crm-textMuted">
+                  <p className="mt-1 text-caption text-crm-textMuted">
                     Use named placeholders like <code className="font-mono text-crm-text bg-crm-elevated px-1 py-0.5 rounded">&#123;&#123;name&#125;&#125;</code> or <code className="font-mono text-crm-text bg-crm-elevated px-1 py-0.5 rounded">&#123;&#123;order_id&#125;&#125;</code>.
                   </p>
                 </div>
@@ -1209,15 +1209,15 @@ export const TemplatesPage: React.FC = () => {
                 {detectedPlaceholders.length > 0 && (
                   <div className="p-3 bg-crm-elevated/40 border border-crm-border rounded-lg space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider">
+                      <span className="text-caption font-medium text-crm-textSecondary uppercase tracking-wider">
                         Placeholder Examples <span className="text-red-500">*</span>
                       </span>
-                      <span className="text-[10px] font-mono text-crm-textMuted">Required for Meta Approval</span>
+                      <span className="text-caption font-mono text-crm-textMuted">Required for Meta Approval</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {detectedPlaceholders.map((p) => (
                         <div key={p}>
-                          <label className="block text-[10px] font-mono text-crm-textSecondary mb-0.5">
+                          <label className="block text-caption font-mono text-crm-textSecondary mb-0.5">
                             &#123;&#123;{p}&#125;&#125;
                           </label>
                           <input
@@ -1239,10 +1239,10 @@ export const TemplatesPage: React.FC = () => {
                 {/* Footer Text (Optional, max 60, no variables) */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider">
+                    <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider">
                       Footer Text <span className="text-crm-textMuted font-normal lowercase">(optional)</span>
                     </label>
-                    <span className={`text-[10px] font-mono ${footerText.length > 60 ? "text-red-500 font-bold" : "text-crm-textMuted"}`}>
+                    <span className={`text-caption font-mono ${footerText.length > 60 ? "text-red-500 font-bold" : "text-crm-textMuted"}`}>
                       {footerText.length}/60
                     </span>
                   </div>
@@ -1254,7 +1254,7 @@ export const TemplatesPage: React.FC = () => {
                     onChange={(e) => setFooterText(e.target.value)}
                     className="w-full px-3 py-2 bg-white border border-crm-border rounded-md text-xs text-crm-text placeholder-crm-textMuted font-mono focus:outline-none focus:border-crm-accent focus:ring-1 focus:ring-crm-accent transition-colors"
                   />
-                  <p className="mt-1 text-[10px] text-crm-textMuted">
+                  <p className="mt-1 text-caption text-crm-textMuted">
                     Displayed in subtle small text at the bottom. Variables are not permitted.
                   </p>
                 </div>
@@ -1263,10 +1263,10 @@ export const TemplatesPage: React.FC = () => {
                 <div className="space-y-2 pt-2 border-t border-crm-border">
                   <div className="flex items-center justify-between">
                     <div>
-                      <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider">
+                      <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider">
                         Interactive Buttons <span className="text-crm-textMuted font-normal lowercase">(optional)</span>
                       </label>
-                      <p className="text-[10px] text-crm-textMuted">
+                      <p className="text-caption text-crm-textMuted">
                         Add Quick Replies, web links, or click-to-call buttons (up to 3).
                       </p>
                     </div>
@@ -1296,7 +1296,7 @@ export const TemplatesPage: React.FC = () => {
                           className="p-3 bg-crm-elevated/40 border border-crm-border rounded-lg space-y-2"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11px] font-mono font-medium text-crm-textSecondary">
+                            <span className="text-caption font-mono font-medium text-crm-textSecondary">
                               Button #{index + 1}
                             </span>
                             <button
@@ -1313,7 +1313,7 @@ export const TemplatesPage: React.FC = () => {
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
-                              <label className="block text-[10px] font-mono text-crm-textSecondary uppercase tracking-wider mb-0.5">
+                              <label className="block text-caption font-mono text-crm-textSecondary uppercase tracking-wider mb-0.5">
                                 Type
                               </label>
                               <select
@@ -1334,10 +1334,10 @@ export const TemplatesPage: React.FC = () => {
 
                             <div>
                               <div className="flex items-center justify-between mb-0.5">
-                                <label className="block text-[10px] font-mono text-crm-textSecondary uppercase tracking-wider">
+                                <label className="block text-caption font-mono text-crm-textSecondary uppercase tracking-wider">
                                   Button Text <span className="text-red-500">*</span>
                                 </label>
-                                <span className={`text-[9px] font-mono ${btn.text.length > 25 ? "text-red-500 font-bold" : "text-crm-textMuted"}`}>
+                                <span className={`text-caption font-mono ${btn.text.length > 25 ? "text-red-500 font-bold" : "text-crm-textMuted"}`}>
                                   {btn.text.length}/25
                                 </span>
                               </div>
@@ -1367,7 +1367,7 @@ export const TemplatesPage: React.FC = () => {
                           {btn.type === "URL" && (
                             <div className="space-y-2">
                               <div>
-                                <label className="block text-[10px] font-mono text-crm-textSecondary uppercase tracking-wider mb-0.5">
+                                <label className="block text-caption font-mono text-crm-textSecondary uppercase tracking-wider mb-0.5">
                                   Target Web URL <span className="text-red-500">*</span>
                                 </label>
                                 <input
@@ -1384,17 +1384,17 @@ export const TemplatesPage: React.FC = () => {
                                   className="w-full px-2.5 py-1.5 bg-white border border-crm-border rounded-md text-xs font-mono text-crm-text placeholder-crm-textMuted focus:outline-none focus:border-crm-accent"
                                 />
                                 {btn.url.includes("{{") && !btn.url.endsWith("{{1}}") && (
-                                  <p className="text-[11px] text-red-500 font-mono mt-1">
+                                  <p className="text-caption text-red-500 font-mono mt-1">
                                     Placeholder {"{{1}}"} must be placed at the very end of the URL.
                                   </p>
                                 )}
                                 {btn.url.includes("{{") && !btn.url.startsWith("https://") && (
-                                  <p className="text-[11px] text-red-500 font-mono mt-1">
+                                  <p className="text-caption text-red-500 font-mono mt-1">
                                     Dynamic URL must start with https://
                                   </p>
                                 )}
                                 {btn.url.includes("{{") && (btn.url.match(/\{\{/g) || []).length > 1 && (
-                                  <p className="text-[11px] text-red-500 font-mono mt-1">
+                                  <p className="text-caption text-red-500 font-mono mt-1">
                                     URL can only contain a single placeholder {"{{1}}"}.
                                   </p>
                                 )}
@@ -1402,7 +1402,7 @@ export const TemplatesPage: React.FC = () => {
 
                               {btn.url.includes("{{1}}") && (
                                 <div>
-                                  <label className="block text-[10px] font-mono text-crm-textSecondary uppercase tracking-wider mb-0.5">
+                                  <label className="block text-caption font-mono text-crm-textSecondary uppercase tracking-wider mb-0.5">
                                     Sample value <span className="text-red-500">*</span>
                                   </label>
                                   <input
@@ -1418,7 +1418,7 @@ export const TemplatesPage: React.FC = () => {
                                     }}
                                     className="w-full px-2.5 py-1.5 bg-white border border-crm-border rounded-md text-xs font-mono text-crm-text placeholder-crm-textMuted focus:outline-none focus:border-crm-accent"
                                   />
-                                  <p className="text-[11px] text-crm-textMuted mt-1">
+                                  <p className="text-caption text-crm-textMuted mt-1">
                                     Example of what replaces {"{{1}}"}, such as 12345/checkouts/abc123/recover?key=xyz. Meta uses it to review the template.
                                   </p>
                                 </div>
@@ -1428,7 +1428,7 @@ export const TemplatesPage: React.FC = () => {
 
                           {btn.type === "PHONE_NUMBER" && (
                             <div>
-                              <label className="block text-[10px] font-mono text-crm-textSecondary uppercase tracking-wider mb-0.5">
+                              <label className="block text-caption font-mono text-crm-textSecondary uppercase tracking-wider mb-0.5">
                                 Phone Number (with country code) <span className="text-red-500">*</span>
                               </label>
                               <input
@@ -1487,7 +1487,7 @@ export const TemplatesPage: React.FC = () => {
                         Customer Message Preview
                       </span>
                     </div>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-crm-textSecondary bg-white border border-crm-border/70">
+                    <span className="px-1.5 py-0.5 rounded text-caption font-mono text-crm-textSecondary bg-white border border-crm-border/70">
                       Live Preview
                     </span>
                   </div>
@@ -1527,13 +1527,13 @@ export const TemplatesPage: React.FC = () => {
 
                       {/* Footer text in small gray at bottom if present */}
                       {footerText.trim() && (
-                        <div className="text-[10px] text-gray-500 pt-1 border-t border-gray-100 leading-tight">
+                        <div className="text-caption text-gray-500 pt-1 border-t border-gray-100 leading-tight">
                           {footerText.trim()}
                         </div>
                       )}
 
                       {/* Timestamp & read receipt */}
-                      <div className="flex items-center justify-end gap-1 text-[9px] text-gray-400 select-none pt-0.5">
+                      <div className="flex items-center justify-end gap-1 text-caption text-gray-400 select-none pt-0.5">
                         <span>10:42 AM</span>
                         <CheckCheck className="w-3 h-3 text-[#53bdeb]" />
                       </div>
@@ -1584,7 +1584,7 @@ export const TemplatesPage: React.FC = () => {
                 Are you sure you want to permanently delete the draft template{" "}
                 <strong className="text-crm-text font-mono">&quot;{templateToDelete.providerName}&quot;</strong>?
               </p>
-              <p className="text-[11px] text-crm-textMuted">
+              <p className="text-caption text-crm-textMuted">
                 This action cannot be undone. Only unsubmitted draft templates not referenced by any campaign can be deleted.
               </p>
             </div>

@@ -17,9 +17,7 @@ NextCRM is a B2B product for e-commerce businesses. The UI must look like a trus
 ## Design tokens
 
 - Use the `crm-*` colors, fonts and spacing already in `apps/web/tailwind.config.js`. Never hard-code hex colors in components. If a new color is needed, add a named token to the config.
-- Fonts: IBM Plex Sans for body, Space Grotesk for headings. JetBrains Mono is only for genuinely code-like values (IDs, phone numbers, API keys), never for labels or badges.
-- Status colors are semantic: green = success, amber = pending or warning, red = error or failed, grey = neutral. Use the same chip style everywhere.
-
+- Fonts: always use the `font-sans`, `font-heading` and `font-mono` Tailwind tokens from tailwind.config.js. Never write a font family name inside a component. `font-mono` is only for genuinely code-like values (IDs, phone numbers, API keys), never for labels or badges.
 ## Typography
 
 - Body text 14px, secondary text 13px, nothing smaller than 12px. Do not use arbitrary sizes like `text-[9px]`, `text-[10px]` or `text-[11px]`.

@@ -69,17 +69,17 @@ export const StoreHealthPanel: React.FC<StoreHealthPanelProps> = ({
           {!loading && checks.length > 0 && (
             <div className="flex items-center gap-1.5 ml-1">
               {errorCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-red-50 text-red-700 border border-red-200">
+                <span className="px-1.5 py-0.2 rounded text-caption font-mono font-bold bg-red-50 text-red-700 border border-red-200">
                   {errorCount} Error{errorCount > 1 ? "s" : ""}
                 </span>
               )}
               {warnCount > 0 && (
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                <span className="px-1.5 py-0.2 rounded text-caption font-mono font-bold bg-amber-50 text-amber-700 border border-amber-200">
                   {warnCount} Warn{warnCount > 1 ? "s" : ""}
                 </span>
               )}
               {errorCount === 0 && warnCount === 0 && (
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="px-1.5 py-0.2 rounded text-caption font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                   {okCount} OK
                 </span>
               )}
@@ -92,7 +92,7 @@ export const StoreHealthPanel: React.FC<StoreHealthPanelProps> = ({
             type="button"
             onClick={() => fetchHealth(true)}
             disabled={loading}
-            className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-crm-text bg-white border border-crm-border rounded hover:bg-crm-elevated transition-colors shadow-xs disabled:opacity-60"
+            className="inline-flex items-center gap-1 px-2 py-1 text-caption font-medium text-crm-text bg-white border border-crm-border rounded hover:bg-crm-elevated transition-colors shadow-xs disabled:opacity-60"
           >
             {loading ? (
               <Loader2 className="w-3 h-3 text-crm-accent animate-spin" />
@@ -164,14 +164,14 @@ export const StoreHealthPanel: React.FC<StoreHealthPanelProps> = ({
                         </span>
                       </div>
                       <span
-                        className={`inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-mono uppercase font-bold border ${badgeClass} shrink-0`}
+                        className={`inline-flex items-center px-1.5 py-0.2 rounded text-caption font-mono uppercase font-bold border ${badgeClass} shrink-0`}
                       >
                         {check.status}
                       </span>
                     </div>
 
                     {check.fix && (
-                      <div className="ml-6 p-1.5 rounded bg-amber-50/80 border border-amber-200/80 text-[11px] text-amber-900 flex items-start gap-1">
+                      <div className="ml-6 p-1.5 rounded bg-amber-50/80 border border-amber-200/80 text-caption text-amber-900 flex items-start gap-1">
                         <span className="font-semibold text-amber-950 shrink-0">Fix:</span>
                         <span>{check.fix}</span>
                       </div>

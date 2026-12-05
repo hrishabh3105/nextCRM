@@ -343,7 +343,7 @@ export const ConversationsPage: React.FC = () => {
             <h1 className="text-xl font-heading font-semibold text-crm-text tracking-tight">
               Conversations
             </h1>
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
+            <span className="px-2 py-0.5 rounded text-caption font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
               {conversations.length} {conversations.length === 1 ? "thread" : "threads"}
             </span>
           </div>
@@ -409,7 +409,7 @@ export const ConversationsPage: React.FC = () => {
                 <h3 className="text-xs font-heading font-semibold text-crm-text">
                   No conversations yet
                 </h3>
-                <p className="text-[11px] text-crm-textSecondary mt-1 max-w-[200px] leading-relaxed">
+                <p className="text-caption text-crm-textSecondary mt-1 max-w-[200px] leading-relaxed">
                   They&apos;ll appear here once a customer messages you.
                 </p>
               </div>
@@ -466,7 +466,7 @@ export const ConversationsPage: React.FC = () => {
                           </span>
                         </div>
                         <span
-                          className={`text-[10px] font-mono flex-shrink-0 ${
+                          className={`text-caption font-mono flex-shrink-0 ${
                             conv.unread
                               ? "font-semibold text-crm-accent"
                               : "text-crm-textMuted"
@@ -478,7 +478,7 @@ export const ConversationsPage: React.FC = () => {
 
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`text-[11px] font-mono truncate ${
+                          className={`text-caption font-mono truncate ${
                             conv.unread ? "text-crm-text font-medium" : "text-crm-textSecondary"
                           }`}
                         >
@@ -492,7 +492,7 @@ export const ConversationsPage: React.FC = () => {
                               open ? "bg-crm-success" : "bg-crm-textMuted/60"
                             }`}
                           />
-                          <span className="text-[10px] font-mono text-crm-textMuted">
+                          <span className="text-caption font-mono text-crm-textMuted">
                             {open ? "Open" : "Closed"}
                           </span>
                         </div>
@@ -524,7 +524,7 @@ export const ConversationsPage: React.FC = () => {
                     <div className="text-xs font-semibold text-crm-text font-heading truncate">
                       {selectedContact?.name || selectedContact?.phone || "Customer"}
                     </div>
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-crm-textSecondary mt-0.5">
+                    <div className="flex items-center gap-2 text-caption font-mono text-crm-textSecondary mt-0.5">
                       <span className="flex items-center gap-1">
                         <Phone className="w-3 h-3 text-crm-accent" />
                         <span>{selectedContact?.phone || "No phone number"}</span>
@@ -536,14 +536,14 @@ export const ConversationsPage: React.FC = () => {
                 {/* 24-Hour Window Indicator Badge */}
                 <div className="flex-shrink-0">
                   {windowActive ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-caption font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
                       <span className="w-1.5 h-1.5 rounded-full bg-crm-success" />
                       <span>
                         Window Open ({formatWindowRemaining(selectedConversation.windowExpiresAt)})
                       </span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-caption font-mono font-medium bg-crm-elevated text-crm-textSecondary border border-crm-border">
                       <span className="w-1.5 h-1.5 rounded-full bg-crm-textMuted" />
                       <span>24h Window Closed</span>
                     </span>
@@ -590,7 +590,7 @@ export const ConversationsPage: React.FC = () => {
                         </div>
 
                         {/* Timestamp & Meta */}
-                        <div className="flex items-center gap-1.5 mt-1 px-1 text-[10px] font-mono text-crm-textMuted">
+                        <div className="flex items-center gap-1.5 mt-1 px-1 text-caption font-mono text-crm-textMuted">
                           <span>{isInbound ? selectedContact?.name || "Customer" : "You"}</span>
                           <span>•</span>
                           <span>{formatMessageTime(msg.createdAt)}</span>

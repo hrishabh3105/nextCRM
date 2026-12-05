@@ -373,7 +373,7 @@ export const ContactsPage: React.FC = () => {
             <h1 className="text-xl font-heading font-semibold text-crm-text tracking-tight">
               Contacts
             </h1>
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
+            <span className="px-2 py-0.5 rounded text-caption font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border font-medium">
               {contacts.length} {contacts.length === 1 ? "contact" : "contacts"}
             </span>
           </div>
@@ -489,7 +489,7 @@ export const ContactsPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-crm-border bg-crm-elevated/50 text-[11px] font-mono text-crm-textSecondary uppercase tracking-wider select-none">
+                <tr className="border-b border-crm-border bg-crm-elevated/50 text-caption font-mono text-crm-textSecondary uppercase tracking-wider select-none">
                   <th className="py-2.5 px-4 font-medium">Name</th>
                   <th className="py-2.5 px-4 font-medium">Phone</th>
                   <th className="py-2.5 px-4 font-medium">Email</th>
@@ -547,7 +547,7 @@ export const ContactsPage: React.FC = () => {
                               <span
                                 key={k}
                                 title={`${k}: ${String(v)}`}
-                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono bg-crm-elevated text-crm-textSecondary border border-crm-border shadow-xs"
+                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-caption font-mono bg-crm-elevated text-crm-textSecondary border border-crm-border shadow-xs"
                               >
                                 <span className="font-semibold text-crm-text truncate max-w-[70px]">
                                   {k}
@@ -570,26 +570,26 @@ export const ContactsPage: React.FC = () => {
                                   .slice(3)
                                   .map(([k, v]) => `${k}: ${String(v)}`)
                                   .join(", ")}
-                                className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-crm-subtle text-crm-textMuted hover:text-crm-text border border-crm-border transition-colors"
+                                className="inline-flex items-center px-1.5 py-0.5 rounded text-caption font-mono bg-crm-subtle text-crm-textMuted hover:text-crm-text border border-crm-border transition-colors"
                               >
                                 +{attrs.length - 3} more
                               </button>
                             )}
                           </div>
                         ) : (
-                          <span className="text-crm-textMuted font-mono text-[11px]">—</span>
+                          <span className="text-crm-textMuted font-mono text-caption">—</span>
                         )}
                       </td>
 
                       {/* Opted In Badge */}
                       <td className="py-3 px-4">
                         {isOptedIn ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
                             <Check className="w-3 h-3" />
                             <span>Opted In</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-medium bg-crm-elevated text-crm-textMuted border border-crm-border">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-caption font-mono font-medium bg-crm-elevated text-crm-textMuted border border-crm-border">
                             <X className="w-3 h-3" />
                             <span>Opted Out</span>
                           </span>
@@ -652,7 +652,7 @@ export const ContactsPage: React.FC = () => {
 
             <form onSubmit={handleAddSubmit} className="mt-4 space-y-3.5">
               <div>
-                <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
                   Phone Number <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -663,13 +663,13 @@ export const ContactsPage: React.FC = () => {
                   onChange={(e) => setAddPhone(e.target.value)}
                   className="w-full px-3 py-2 bg-white border border-crm-border rounded-md text-xs text-crm-text placeholder-crm-textMuted font-mono focus:outline-none focus:border-crm-accent focus:ring-1 focus:ring-crm-accent transition-colors"
                 />
-                <p className="text-[10px] text-crm-textMuted mt-1">
+                <p className="text-caption text-crm-textMuted mt-1">
                   Standard format with country code (e.g. +14155552671).
                 </p>
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
                   Full Name <span className="text-crm-textMuted">(optional)</span>
                 </label>
                 <input
@@ -682,7 +682,7 @@ export const ContactsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
+                <label className="block text-caption font-medium text-crm-textSecondary uppercase tracking-wider mb-1">
                   Email Address <span className="text-crm-textMuted">(optional)</span>
                 </label>
                 <input
@@ -763,7 +763,7 @@ export const ContactsPage: React.FC = () => {
 
                 {importResult.skipped.length > 0 && (
                   <div className="space-y-1.5">
-                    <label className="block text-[11px] font-mono text-crm-textSecondary uppercase tracking-wider">
+                    <label className="block text-caption font-mono text-crm-textSecondary uppercase tracking-wider">
                       Skipped Rows Breakdown ({importResult.skipped.length})
                     </label>
                     <div className="max-h-48 overflow-y-auto border border-crm-border rounded-md bg-crm-elevated/40 p-2.5 divide-y divide-crm-border/60">
@@ -772,10 +772,10 @@ export const ContactsPage: React.FC = () => {
                           key={index}
                           className="py-1.5 first:pt-0 last:pb-0 text-xs flex items-start justify-between gap-3"
                         >
-                          <span className="font-mono text-crm-text font-medium text-[11px]">
+                          <span className="font-mono text-crm-text font-medium text-caption">
                             Row {skip.row}
                           </span>
-                          <span className="text-[11px] text-red-600 text-right">
+                          <span className="text-caption text-red-600 text-right">
                             {skip.reason}
                           </span>
                         </div>
@@ -815,7 +815,7 @@ export const ContactsPage: React.FC = () => {
                     }}
                     className="hidden"
                   />
-                  <p className="text-[10px] text-crm-textSecondary mt-1">
+                  <p className="text-caption text-crm-textSecondary mt-1">
                     CSV should include headers: <code className="font-mono text-crm-text">phone</code> (required),{" "}
                     <code className="font-mono text-crm-text">name</code>,{" "}
                     <code className="font-mono text-crm-text">email</code>.
@@ -872,11 +872,11 @@ export const ContactsPage: React.FC = () => {
                     <h2 className="text-sm font-heading font-semibold text-crm-text">
                       Edit Attributes
                     </h2>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border">
+                    <span className="px-1.5 py-0.5 rounded text-caption font-mono text-crm-textSecondary bg-crm-elevated border border-crm-border">
                       {attributeRows.filter((r) => r.key.trim() || r.value.trim()).length} / 20
                     </span>
                   </div>
-                  <p className="text-[11px] text-crm-textSecondary mt-0.5">
+                  <p className="text-caption text-crm-textSecondary mt-0.5">
                     {editingContact.name
                       ? `${editingContact.name} (${editingContact.phone})`
                       : editingContact.phone}
@@ -900,10 +900,10 @@ export const ContactsPage: React.FC = () => {
 
             <div className="mt-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-medium text-crm-textSecondary uppercase tracking-wider">
+                <span className="text-caption font-medium text-crm-textSecondary uppercase tracking-wider">
                   Attribute Key & Value Pairs
                 </span>
-                <span className="text-[11px] text-crm-textMuted">
+                <span className="text-caption text-crm-textMuted">
                   Flat string, number, or boolean values only
                 </span>
               </div>
@@ -1024,13 +1024,13 @@ export const ContactsPage: React.FC = () => {
                 </button>
 
                 {attributeRows.length >= 20 && (
-                  <span className="text-[11px] text-amber-600 font-medium">
+                  <span className="text-caption text-amber-600 font-medium">
                     Maximum 20 attributes reached
                   </span>
                 )}
               </div>
 
-              <p className="text-[11px] text-crm-textMuted pt-1">
+              <p className="text-caption text-crm-textMuted pt-1">
                 Suggestions in the key field are populated from distinct attribute keys used across your workspace.
               </p>
 

@@ -2,29 +2,19 @@ import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ApiError } from "../lib/api";
-import {
-  AlertCircle,
-  ArrowRight,
-  CheckCheck,
-  Eye,
-  EyeOff,
-  Lock,
-  Megaphone,
-  MessageSquare,
-  ShoppingBag,
-} from "lucide-react";
+import { AlertCircle, ArrowRight, Eye, EyeOff } from "lucide-react";
 
 const BENEFITS = [
   {
-    icon: ShoppingBag,
+    number: "01",
     text: "Recover abandoned carts automatically",
   },
   {
-    icon: Megaphone,
+    number: "02",
     text: "Send campaigns to opted-in customers",
   },
   {
-    icon: MessageSquare,
+    number: "03",
     text: "Reply to every customer from one shared inbox",
   },
 ];
@@ -85,43 +75,37 @@ export const LoginPage: React.FC = () => {
   return (
     <div className="min-h-screen w-full bg-crm-bg flex flex-col lg:flex-row">
       {/* Left Brand Panel (1024px and above) */}
-      <aside className="hidden lg:flex lg:w-[45%] relative overflow-hidden bg-gradient-to-br from-crm-accent to-crm-accentHover text-white p-10 xl:p-14 flex-col justify-between gap-8">
-        {/* CSS-only atmospheric depth */}
+      <aside className="hidden lg:flex lg:w-[45%] relative overflow-hidden bg-gradient-to-br from-crm-accent to-crm-accentHover text-white p-8 xl:p-14 flex-col justify-between gap-6">
+        {/* CSS-only subtle dot-grid background */}
         <div
           aria-hidden="true"
-          className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/[0.05] pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-32 -left-20 w-96 h-96 rounded-full border border-white/[0.08] bg-white/[0.03] pointer-events-none"
+          className="absolute inset-0 crm-dot-grid opacity-70 pointer-events-none"
         />
 
-        {/* Brand Mark */}
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
-            <span className="font-heading font-bold text-base text-white">N</span>
-          </div>
-          <span className="font-heading font-semibold text-lg tracking-tight text-white">
-            NextCRM
+        {/* Wordmark */}
+        <div className="relative z-10">
+          <span className="font-heading font-bold text-2xl tracking-tight text-white">
+            Next<span className="text-crm-accentLight">CRM</span>
           </span>
         </div>
 
         {/* Core Value Proposition */}
         <div className="relative z-10 max-w-md space-y-6 my-auto">
-          <div className="space-y-3">
-            <h1 className="font-heading font-semibold text-3xl xl:text-4xl leading-[1.15] tracking-tight text-white">
-              Win back abandoned carts on WhatsApp
+          <div className="space-y-3 crm-animate-fade-up">
+            <h1 className="font-heading font-bold text-3xl xl:text-[2.5rem] leading-[1.1] tracking-tight text-white">
+              Win back abandoned carts on{" "}
+              <span className="text-crm-chatHighlight">WhatsApp</span>
             </h1>
             <p className="text-sm leading-relaxed text-white/80">
               Turn missed checkouts into completed orders with automated reminders and one shared team inbox.
             </p>
           </div>
 
-          <ul className="space-y-3.5">
-            {BENEFITS.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-3 text-sm text-white/90">
-                <span className="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-4 h-4 text-white" aria-hidden="true" />
+          <ul className="space-y-3">
+            {BENEFITS.map(({ number, text }) => (
+              <li key={number} className="flex items-baseline gap-3.5 text-sm text-white/90">
+                <span className="font-heading font-bold text-lg tracking-tight text-crm-accentLight w-7 flex-shrink-0">
+                  {number}
                 </span>
                 <span>{text}</span>
               </li>
@@ -129,37 +113,38 @@ export const LoginPage: React.FC = () => {
           </ul>
         </div>
 
-        {/* Decorative WhatsApp-style Message Card */}
+        {/* Decorative WhatsApp-style Chat Preview Card */}
         <div
           aria-hidden="true"
           className="relative z-10 max-w-md rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm p-4 space-y-3"
         >
-          <div className="flex items-center gap-2.5 pb-2.5 border-b border-white/10">
-            <div className="w-7 h-7 rounded-full bg-crm-successBg text-crm-success flex items-center justify-center text-[13px] font-heading font-semibold flex-shrink-0">
-              S
-            </div>
+          <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
             <div className="min-w-0">
               <div className="text-[13px] font-medium text-white leading-tight truncate">
                 Sample Store
               </div>
               <div className="text-[13px] text-white/75 leading-tight truncate">
-                WhatsApp cart reminder
+                Cart reminder preview
               </div>
             </div>
           </div>
 
-          <div className="space-y-2.5">
-            <div className="ml-auto max-w-[88%] rounded-xl rounded-tr-sm bg-crm-successBg border border-crm-successBorder px-3.5 py-2.5 text-[13px] leading-snug text-crm-text shadow-sm">
+          <div className="space-y-2.5 px-1">
+            <div className="crm-animate-bubble-1 crm-bubble-out relative ml-auto max-w-[88%] rounded-2xl rounded-tr-none bg-crm-chat border border-crm-chatBorder px-3.5 py-2.5 text-[13px] leading-snug text-crm-text shadow-sm">
               <p>
-                Hi Alex, you left items in your cart at Sample Store. Would you like to finish your checkout?
+                You left items in your cart at Sample Store. Want us to hold them for you?
               </p>
-              <div className="mt-1 flex justify-end text-crm-success">
-                <CheckCheck className="w-3.5 h-3.5" />
+              <div className="mt-2 pt-2 border-t border-crm-chatBorder text-center font-medium text-crm-accent">
+                Send my checkout link
               </div>
             </div>
 
-            <div className="mr-auto max-w-[80%] rounded-xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[13px] leading-snug text-crm-text shadow-sm">
-              <p>Yes, please send my checkout link.</p>
+            <div className="crm-animate-bubble-2 crm-bubble-in relative mr-auto max-w-[78%] rounded-2xl rounded-tl-none bg-white px-3.5 py-2 text-[13px] leading-snug text-crm-text shadow-sm">
+              <p>Yes, send my checkout link</p>
+            </div>
+
+            <div className="crm-animate-bubble-3 crm-bubble-out relative ml-auto max-w-[85%] rounded-2xl rounded-tr-none bg-crm-chat border border-crm-chatBorder px-3.5 py-2 text-[13px] leading-snug text-crm-text shadow-sm">
+              <p>Your cart is saved and ready whenever you want to finish.</p>
             </div>
           </div>
         </div>
@@ -168,13 +153,10 @@ export const LoginPage: React.FC = () => {
       {/* Right Form Column */}
       <main className="flex-1 flex flex-col justify-center items-center px-5 py-10 sm:px-8">
         <div className="w-full max-w-[400px]">
-          {/* Compact Brand Mark (< 1024px) */}
-          <div className="flex items-center gap-2.5 mb-7 lg:hidden">
-            <div className="w-9 h-9 rounded-lg bg-crm-accent flex items-center justify-center shadow-sm">
-              <span className="font-heading font-bold text-base text-white">N</span>
-            </div>
-            <span className="font-heading font-semibold text-xl tracking-tight text-crm-text">
-              NextCRM
+          {/* Compact Brand Wordmark (< 1024px) */}
+          <div className="mb-7 lg:hidden">
+            <span className="font-heading font-bold text-2xl tracking-tight text-crm-text">
+              Next<span className="text-crm-accent">CRM</span>
             </span>
           </div>
 
@@ -319,10 +301,9 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {/* Security Footer */}
-          <div className="mt-5 flex items-center justify-center gap-2 text-[13px] text-crm-textSecondary text-center">
-            <Lock className="w-3.5 h-3.5 text-crm-accent flex-shrink-0" aria-hidden="true" />
-            <span>Your data is encrypted and kept separate for each workspace.</span>
-          </div>
+          <p className="mt-5 text-[13px] text-crm-textSecondary text-center">
+            Your data is encrypted and kept separate for each workspace.
+          </p>
         </div>
       </main>
     </div>
