@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { Suspense, lazy, useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { api, ApiError } from "../lib/api";
 import { GettingStartedChecklist } from "../components/GettingStartedChecklist";
+import type { DailyUsagePoint } from "../components/SpendChart";
+import { resolveUsageDateRange, toLocalDateInputValue } from "../lib/usageDateRange";
 import {
   Users,
   Radio,
@@ -27,6 +29,7 @@ export interface Contact {
   phone: string;
   name: string | null;
   optedInAt: string | null;
+  marketingConsentStatus?: "OPTED_IN" | "OPTED_OUT" | "UNKNOWN" | string;
   createdAt: string;
 }
 
@@ -62,6 +65,16 @@ export interface UsageCosts {
   currency: string;
   periodStart?: string;
 }
+
+interface UsageDailyResponse {
+  days: DailyUsagePoint[];
+  currency: string;
+  periodStart: string;
+  periodEnd: string;
+  tz: string;
+}
+
+const SpendChart = lazy(() => import("../components/SpendChart"));
 
 function formatDate(dateStr: string): string {
   try {
@@ -102,6 +115,75 @@ export const DashboardPage: React.FC = () => {
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
+  const [dailyData, setDailyData] = useState<UsageDailyResponse | null>(null);
+  const [dailyLoading, setDailyLoading] = useState<boolean>(true);
+  const [dailyError, setDailyError] = useState<string | null>(null);
+  const dailyRequestIdRef = useRef<number>(0);
+  const dailyAbortControllerRef = useRef<AbortController | null>(null);
+
+  const fetchDailyMessages = useCallback(async () => {
+    dailyAbortControllerRef.current?.abort();
+    const controller = new AbortController();
+    dailyAbortControllerRef.current = controller;
+    const requestId = ++dailyRequestIdRef.current;
+
+    setDailyLoading(true);
+    setDailyError(null);
+
+    try {
+      const now = new Date();
+      const thirteenDaysAgo = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() - 13,
+        0,
+        0,
+        0,
+        0
+      );
+      const range = resolveUsageDateRange(
+        {
+          preset: "custom",
+          from: toLocalDateInputValue(thirteenDaysAgo),
+          to: toLocalDateInputValue(now),
+        },
+        now
+      );
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      const query = new URLSearchParams({
+        from: range.from.toISOString(),
+        to: range.to.toISOString(),
+        tz,
+      });
+
+      const res = await api.get<UsageDailyResponse>(
+        `/api/v1/usage/daily?${query.toString()}`,
+        { signal: controller.signal }
+      );
+
+      if (requestId !== dailyRequestIdRef.current || controller.signal.aborted) {
+        return;
+      }
+
+      setDailyData(res);
+      setDailyError(null);
+    } catch (err) {
+      if (
+        requestId !== dailyRequestIdRef.current ||
+        controller.signal.aborted ||
+        (err instanceof Error && err.name === "AbortError")
+      ) {
+        return;
+      }
+
+      setDailyError("Couldn't load message activity.");
+    } finally {
+      if (requestId === dailyRequestIdRef.current) {
+        setDailyLoading(false);
+      }
+    }
+  }, []);
+
   const fetchDashboardData = useCallback(async (isManual = false) => {
     if (isManual) {
       setRefreshing(true);
@@ -141,11 +223,17 @@ export const DashboardPage: React.FC = () => {
 
   useEffect(() => {
     fetchDashboardData();
-  }, [fetchDashboardData]);
+    fetchDailyMessages();
+    return () => {
+      dailyAbortControllerRef.current?.abort();
+    };
+  }, [fetchDashboardData, fetchDailyMessages]);
 
   // Derived Metrics
   const totalContacts = contacts.length;
-  const optedInCount = contacts.filter((c) => Boolean(c.optedInAt)).length;
+  const optedInCount = contacts.filter(
+    (c) => c.marketingConsentStatus === "OPTED_IN"
+  ).length;
 
   const activeChannels = channels.filter(
     (c) =>
@@ -185,6 +273,18 @@ export const DashboardPage: React.FC = () => {
       : parseFloat(String(usage.totalSpend || "0")) || 0
     : 0;
   const currency = usage?.currency || "INR";
+
+  const periodMessageCount = useMemo(() => {
+    if (!dailyData?.days) return 0;
+    return dailyData.days.reduce((sum, d) => sum + (Number(d.messageCount) || 0), 0);
+  }, [dailyData]);
+
+  const periodSpend = useMemo(() => {
+    if (!dailyData?.days) return 0;
+    return dailyData.days.reduce((sum, d) => sum + (Number(d.spend) || 0), 0);
+  }, [dailyData]);
+
+  const dailyCurrency = dailyData?.currency || currency;
 
   const recentCampaigns = useMemo(() => {
     return [...campaigns]
@@ -270,7 +370,10 @@ export const DashboardPage: React.FC = () => {
 
         <div className="flex items-center gap-2">
           <button
-            onClick={() => fetchDashboardData(true)}
+            onClick={() => {
+              fetchDashboardData(true);
+              fetchDailyMessages();
+            }}
             disabled={loading || refreshing}
             className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-crm-surface hover:bg-crm-elevated border border-crm-border text-xs font-medium text-crm-text transition-colors disabled:opacity-50 shadow-sm"
           >
@@ -469,6 +572,54 @@ export const DashboardPage: React.FC = () => {
                   {journeys.length} {journeys.length === 1 ? "journey" : "journeys"}
                 </span>
               </div>
+            </div>
+          </div>
+
+          {/* Messages Sent (Last 14 Days) Chart */}
+          <div className="rounded-xl bg-crm-surface border border-crm-border shadow-sm overflow-hidden">
+            <div className="p-5 border-b border-crm-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-sm font-heading font-semibold text-crm-text tracking-tight">
+                  Messages sent
+                </h2>
+                <p className="text-xs text-crm-textSecondary mt-0.5">
+                  Last 14 days
+                </p>
+              </div>
+
+              {!dailyError && !(dailyLoading && !dailyData) && (
+                <div className="sm:text-right">
+                  <div className="text-lg font-heading font-bold text-crm-text tracking-tight">
+                    {periodMessageCount.toLocaleString()}
+                  </div>
+                  <div className="text-caption text-crm-textSecondary">
+                    {formatCurrency(periodSpend, dailyCurrency)} spend
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="p-5">
+              {dailyError ? (
+                <div className="h-[220px] flex items-center justify-center text-xs text-crm-textSecondary text-center px-4">
+                  Couldn't load message activity.
+                </div>
+              ) : dailyLoading && !dailyData ? (
+                <div className="h-[220px] w-full rounded-lg bg-crm-elevated/60 animate-pulse" />
+              ) : (
+                <Suspense
+                  fallback={
+                    <div className="h-[220px] w-full rounded-lg bg-crm-elevated/60 animate-pulse" />
+                  }
+                >
+                  <SpendChart
+                    days={dailyData?.days ?? []}
+                    currency={dailyCurrency}
+                    metric="messages"
+                    height={220}
+                  />
+                </Suspense>
+              )}
             </div>
           </div>
 

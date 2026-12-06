@@ -12,6 +12,7 @@ import {
 import { journeyTickQueue } from "../queue";
 import { evaluateSendPermission, SendContext } from "./consentService";
 import { logJourneyStep, JOURNEY_STEP_REASON_CODES } from "./journeyStepLogger";
+import { classifyReply } from "./replyClassifier";
 
 export interface JourneyStep {
   type: "wait" | "send_message" | "condition" | "exit" | string;
@@ -30,33 +31,44 @@ export interface JourneyStep {
   [key: string]: any;
 }
 
-const CONFIRM_KEYWORDS = ["yes", "confirm", "confirmed", "haan", "ok", "okay"];
-const DECLINE_KEYWORDS = ["no", "cancel", "nahi", "decline", "stop"];
-
-function matchesKeywords(text: string, keywords: string[]): boolean {
-  const normalized = text.toLowerCase().trim();
-  return keywords.some((kw) => normalized.includes(kw));
-}
-
 /**
- * TIER 1 — simple keyword matching for reply intent classification.
- * Upgrade path: replace the body of this function with a call to an
- * LLM classification service (prompt: "classify this WhatsApp reply
- * as confirmed/declined/unclear"), keeping the same function
- * signature — callers (the condition step logic below) don't need
- * to change. This is a deliberate interim implementation, not an
- * oversight — see project notes for the Tier 2 plan.
+ * TIER 1 — whole-word keyword + negation classification for reply intent.
+ * Upgrade path: replace classifyReply() with a call to an LLM classification
+ * service ("classify this WhatsApp reply as confirm/decline/unclear"), keeping
+ * this helper's signature and newest-classifiable-message selection unchanged.
  */
-async function getLatestInboundReplySince(
+async function getLatestClassifiedReplySince(
   db: any,
   contactId: string,
   since: Date
-): Promise<string | null> {
-  const message = await db.message.findFirst({
-    where: { contactId, direction: "inbound", createdAt: { gte: since } },
+): Promise<"confirm" | "decline" | null> {
+  const messages = await db.message.findMany({
+    where: {
+      contactId,
+      direction: "inbound",
+      createdAt: { gte: since },
+      body: { not: null },
+    },
     orderBy: { createdAt: "desc" },
+    take: 50,
+    select: { body: true },
   });
-  return message?.body ?? null;
+
+  if (!Array.isArray(messages)) {
+    return null;
+  }
+
+  for (const msg of messages) {
+    if (typeof msg?.body !== "string" || !msg.body.trim()) {
+      continue;
+    }
+    const classification = classifyReply(msg.body);
+    if (classification === "confirm" || classification === "decline") {
+      return classification;
+    }
+  }
+
+  return null;
 }
 
 /**
@@ -691,19 +703,19 @@ export async function processJourneyStep(
         });
         matched = !!order;
       } else if (check === "customer_confirmed_via_reply") {
-        const reply = await getLatestInboundReplySince(
+        const classification = await getLatestClassifiedReplySince(
           db,
           run.contactId,
           run.createdAt
         );
-        matched = !!reply && matchesKeywords(reply, CONFIRM_KEYWORDS);
+        matched = classification === "confirm";
       } else if (check === "customer_declined_via_reply") {
-        const reply = await getLatestInboundReplySince(
+        const classification = await getLatestClassifiedReplySince(
           db,
           run.contactId,
           run.createdAt
         );
-        matched = !!reply && matchesKeywords(reply, DECLINE_KEYWORDS);
+        matched = classification === "decline";
       }
 
       if (matched) {

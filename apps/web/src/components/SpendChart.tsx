@@ -21,6 +21,7 @@ interface SpendChartProps {
   days: DailyUsagePoint[];
   currency: string;
   metric: SpendChartMetric;
+  height?: number;
 }
 
 // Mirrors crm-* tokens in apps/web/tailwind.config.js for Recharts SVG/DOM props
@@ -111,14 +112,22 @@ const ChartTooltip: React.FC<CustomTooltipProps> = ({
   );
 };
 
-const SpendChart: React.FC<SpendChartProps> = ({ days, currency, metric }) => {
+const SpendChart: React.FC<SpendChartProps> = ({
+  days,
+  currency,
+  metric,
+  height = 280,
+}) => {
   const hasNonZeroValue = days.some((d) =>
     metric === "spend" ? d.spend > 0 : d.messageCount > 0
   );
 
   if (days.length === 0 || !hasNonZeroValue) {
     return (
-      <div className="h-[280px] flex items-center justify-center text-xs text-crm-textSecondary">
+      <div
+        style={{ height: `${height}px` }}
+        className="flex items-center justify-center text-xs text-crm-textSecondary"
+      >
         No messages billed in this period.
       </div>
     );
@@ -136,7 +145,12 @@ const SpendChart: React.FC<SpendChartProps> = ({ days, currency, metric }) => {
       : `Daily messages billed chart from ${startLabel} to ${endLabel}, total ${totalValue.toLocaleString()} messages`;
 
   return (
-    <div role="img" aria-label={summaryLabel} className="w-full h-[280px]">
+    <div
+      role="img"
+      aria-label={summaryLabel}
+      style={{ height: `${height}px` }}
+      className="w-full"
+    >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={days} margin={{ top: 8, right: 8, left: 0, bottom: 4 }}>
           <CartesianGrid

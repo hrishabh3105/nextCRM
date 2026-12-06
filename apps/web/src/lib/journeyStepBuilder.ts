@@ -17,20 +17,20 @@ export type VariableMappingEntry = {
 
 export type FriendlyStep =
   | {
-      kind: "send_message";
-      templateId: string;
-      channelId: string;
-      variableMapping?: Record<string, VariableMappingEntry>;
-    }
+    kind: "send_message";
+    templateId: string;
+    channelId: string;
+    variableMapping?: Record<string, VariableMappingEntry>;
+  }
   | { kind: "wait"; amount: number; unit: "minutes" | "hours" | "days" }
   | {
-      kind:
-        | "check_order_placed"
-        | "check_customer_replied_confirm"
-        | "check_customer_replied_decline";
-      ifYes: FriendlyStep[];
-      ifNo: FriendlyStep[];
-    };
+    kind:
+    | "check_order_placed"
+    | "check_customer_replied_confirm"
+    | "check_customer_replied_decline";
+    ifYes: FriendlyStep[];
+    ifNo: FriendlyStep[];
+  };
 
 export interface EngineSendMessageStep {
   type: "send_message";

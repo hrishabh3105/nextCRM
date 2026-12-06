@@ -2,12 +2,12 @@ import { prisma } from "@nextcrm/db";
 import {
   forWorkspace,
   setMarketingConsent,
-  isStopKeyword,
   isStartKeyword,
   decryptToken,
   sendFreeformMessage,
 } from "@nextcrm/core";
 import { normalizePhoneE164 } from "../utils/phone";
+import { extractInboundText, shouldTreatAsStop } from "./inboundText";
 
 /**
  * Handles incoming Meta WhatsApp webhook payloads.
@@ -160,6 +160,8 @@ export async function handleInboundWebhookPayload(
           continue;
         }
 
+        const extracted = extractInboundText(message);
+
         // 1 & 2. ATTEMPT the Message insert first (guarded by P2002 on @@unique([workspaceId, providerMessageId]))
         // to determine whether this is a genuine new message or a webhook redelivery.
         let wasNewMessage = false;
@@ -170,7 +172,7 @@ export async function handleInboundWebhookPayload(
               contactId: contact.id,
               direction: "inbound",
               providerMessageId: message.id,
-              body: message.text?.body ?? null,
+              body: extracted.text,
               status: "received",
             } as any,
           });
@@ -203,14 +205,13 @@ export async function handleInboundWebhookPayload(
         // 4. Process STOP / START marketing consent keywords idempotently.
         // Runs for both genuine new messages AND redeliveries/retries,
         // ensuring a crash between message insertion and consent update does not drop customer opt-out.
-        const rawBody = message.text?.body;
-        if (rawBody && typeof rawBody === "string") {
-          if (isStopKeyword(rawBody)) {
+        if (extracted.text) {
+          if (shouldTreatAsStop(extracted.text, extracted.source)) {
             const consentResult = await setMarketingConsent(db, {
               contactId: contact.id,
               status: "OPTED_OUT",
               source: "INBOUND_STOP",
-              evidence: { text: rawBody, messageId: message.id },
+              evidence: { text: extracted.text, messageId: message.id },
             });
 
             // Send confirmation reply ONLY if consent was actually changed
@@ -247,12 +248,12 @@ export async function handleInboundWebhookPayload(
                 }
               }
             }
-          } else if (isStartKeyword(rawBody)) {
+          } else if (isStartKeyword(extracted.text)) {
             const consentResult = await setMarketingConsent(db, {
               contactId: contact.id,
               status: "OPTED_IN",
               source: "INBOUND_START",
-              evidence: { text: rawBody, messageId: message.id },
+              evidence: { text: extracted.text, messageId: message.id },
             });
 
             // Send confirmation reply ONLY if consent was actually changed
