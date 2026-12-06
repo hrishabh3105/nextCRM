@@ -7,6 +7,7 @@ import {
   convertCartsForOrder,
 } from "@nextcrm/core";
 import { normalizePhoneE164, isValidE164 } from "../utils/phone";
+import { isCodOrder } from "./codDetection";
 
 /**
  * Extracts raw phone number candidates from a Shopify order or checkout payload
@@ -502,20 +503,20 @@ export async function handleShopifyOrder(
 
   /**
    * Cash on Delivery (COD) detection and journey trigger:
-   * Note: The exact field and matching logic is based on Shopify's typical
-   * payment_gateway_names values (e.g. "Cash on Delivery (COD)", "manual", etc.)
-   * and should be verified against a real COD test order's actual payload once
-   * available (verify against real data when possible).
+   * Matches whole-word "cash on delivery", "pay on delivery", and "cod" in
+   * payment_gateway_names; works for Shopify's built-in "Cash on Delivery (COD)"
+   * manual method. Stores that rename their manual payment method to something
+   * else will not match (a per-store setting would be needed; not implemented).
    */
-  const paymentMethods: string[] = Array.isArray(payload.payment_gateway_names)
+  const names = Array.isArray(payload.payment_gateway_names)
     ? payload.payment_gateway_names
     : [];
-  const isCOD = paymentMethods.some((name: string) =>
-    name.toLowerCase().includes("cash on delivery") ||
-    name.toLowerCase().includes("cod")
+  const isCod = isCodOrder(payload);
+  console.log(
+    `[shopify-webhook] order ${shopifyOrderId} payment_gateway_names=${JSON.stringify(names)} financial_status=${payload.financial_status ?? "unknown"} cod=${isCod}`
   );
 
-  if (isCOD && contactId) {
+  if (isCod && contactId) {
     await startMatchingJourneys({
       workspaceId,
       triggerEvent: "order_placed_cod",

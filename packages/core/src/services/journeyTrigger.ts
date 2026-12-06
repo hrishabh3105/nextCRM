@@ -104,9 +104,27 @@ export async function startMatchingJourneys(
           );
           continue;
         }
+      } else if (params.triggerEvent === "order_placed_cod" && triggerContextId) {
+        // 2. COD order journeys: an order should only ever enter a given COD journey once,
+        //    regardless of run status (running, waiting, completed, exited, failed).
+        const existingCodRun = await db.journeyRun.findFirst({
+          where: {
+            workspaceId: params.workspaceId,
+            journeyId: journey.id,
+            triggerContextId,
+          },
+        });
+
+        if (existingCodRun) {
+          console.log(
+            `[journey-trigger] Skipping duplicate COD order run for journey ${journey.id}, order ${triggerContextId}. Run ${existingCodRun.id} already exists with status '${existingCodRun.status}'.`
+          );
+          continue;
+        }
       } else {
-        // 2. Non-cart journeys (e.g. order-based triggers): each order has its own triggerContextId,
-        //    so check if a non-terminal run already exists for this exact combination.
+        // 3. Other non-cart journeys (e.g. order_status_changed, order_delivered):
+        //    each order has its own triggerContextId, so check if a non-terminal run
+        //    already exists for this exact combination.
         const existingRun = await db.journeyRun.findFirst({
           where: {
             journeyId: journey.id,
