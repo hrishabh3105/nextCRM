@@ -22,8 +22,68 @@ export interface Contact {
   email: string | null;
   attributes: Record<string, unknown> | null;
   optedInAt: string | null;
+  marketingConsentStatus?: "OPTED_IN" | "OPTED_OUT" | "UNKNOWN" | string;
+  marketingConsentSource?:
+    | "SHOPIFY_WHATSAPP"
+    | "SHOPIFY_SMS"
+    | "IMPORT_ATTESTED"
+    | "INBOUND_START"
+    | "INBOUND_STOP"
+    | "MANUAL"
+    | "LEGACY"
+    | string
+    | null;
+  marketingConsentAt?: string | null;
+  marketingOptedOutAt?: string | null;
   createdAt: string;
   updatedAt?: string;
+}
+
+type ContactConsentState = "opted_in" | "opted_out" | "unknown";
+
+const CONSENT_SOURCE_LABELS: Record<string, string> = {
+  SHOPIFY_WHATSAPP: "Shopify (WhatsApp consent)",
+  SHOPIFY_SMS: "Shopify (SMS consent)",
+  IMPORT_ATTESTED: "Contact import",
+  INBOUND_START: "Customer replied START",
+  INBOUND_STOP: "Customer replied STOP",
+  MANUAL: "Added manually",
+  LEGACY: "Earlier setup",
+};
+
+function getContactConsentState(contact: Contact): ContactConsentState {
+  if (contact.marketingConsentStatus === "OPTED_IN") return "opted_in";
+  if (contact.marketingConsentStatus === "OPTED_OUT") return "opted_out";
+  return "unknown";
+}
+
+function getConsentTooltip(
+  contact: Contact,
+  state: ContactConsentState
+): string | undefined {
+  const rawSource = contact.marketingConsentSource?.trim();
+  const sourceLabel = rawSource
+    ? CONSENT_SOURCE_LABELS[rawSource] ?? rawSource
+    : undefined;
+
+  const rawTimestamp =
+    state === "opted_in"
+      ? contact.marketingConsentAt
+      : state === "opted_out"
+      ? contact.marketingOptedOutAt
+      : undefined;
+  const formattedDate = rawTimestamp ? formatDate(rawTimestamp) : undefined;
+
+  if (sourceLabel && formattedDate) {
+    return `${sourceLabel} on ${formattedDate}`;
+  }
+  if (sourceLabel) {
+    return sourceLabel;
+  }
+  if (formattedDate) {
+    return formattedDate;
+  }
+  return undefined;
 }
 
 export interface AttributeRow {
@@ -494,14 +554,15 @@ export const ContactsPage: React.FC = () => {
                   <th className="py-2.5 px-4 font-medium">Phone</th>
                   <th className="py-2.5 px-4 font-medium">Email</th>
                   <th className="py-2.5 px-4 font-medium">Attributes</th>
-                  <th className="py-2.5 px-4 font-medium">Opted in</th>
+                  <th className="py-2.5 px-4 font-medium">Marketing consent</th>
                   <th className="py-2.5 px-4 font-medium">Added</th>
                   <th className="py-2.5 px-4 font-medium text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-crm-border text-xs">
                 {contacts.map((contact) => {
-                  const isOptedIn = Boolean(contact.optedInAt);
+                  const consentState = getContactConsentState(contact);
+                  const consentTooltip = getConsentTooltip(contact, consentState);
                   const attrs =
                     contact.attributes &&
                     typeof contact.attributes === "object" &&
@@ -581,17 +642,30 @@ export const ContactsPage: React.FC = () => {
                         )}
                       </td>
 
-                      {/* Opted In Badge */}
-                      <td className="py-3 px-4">
-                        {isOptedIn ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-caption font-medium bg-crm-successBg text-crm-success border border-crm-successBorder">
+                      {/* Marketing Consent Badge */}
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {consentState === "opted_in" ? (
+                          <span
+                            title={consentTooltip}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-caption font-medium bg-crm-successBg text-crm-success border border-crm-successBorder"
+                          >
                             <Check className="w-3 h-3" />
                             <span>Opted in</span>
                           </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-caption font-medium bg-crm-elevated text-crm-textMuted border border-crm-border">
+                        ) : consentState === "opted_out" ? (
+                          <span
+                            title={consentTooltip}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-caption font-medium bg-red-50 text-red-700 border border-red-200"
+                          >
                             <X className="w-3 h-3" />
                             <span>Opted out</span>
+                          </span>
+                        ) : (
+                          <span
+                            title={consentTooltip}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-caption font-medium bg-crm-elevated text-crm-textMuted border border-crm-border"
+                          >
+                            <span>No consent yet</span>
                           </span>
                         )}
                       </td>
