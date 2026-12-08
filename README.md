@@ -3,7 +3,7 @@
 A multi-tenant WhatsApp automation CRM for e-commerce stores. Businesses connect their own WhatsApp Business number and Shopify store, then run campaigns and automated revenue flows (abandoned-cart recovery, COD confirmation, order updates, review requests) from one dashboard.
 
 **Live demo:** https://nextcrm-ykk5.onrender.com/
-
+**Demo Video** https://www.youtube.com/watch?v=pAEi8CX_b3U
 
 ## Screenshots
 
